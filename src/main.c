@@ -1,7 +1,73 @@
+extern void enable_interrupt();
 #include "vga.h"
+#include "rule.h"
+#include <stdio.h>
 
-void handle_interrupt(unsigned _irq)
+// zixuan n jonas
+volatile int *status = (volatile int *)0x04000020;
+volatile int *control = (volatile int *)0x04000024;
+volatile int *periodl = (volatile int *)0x04000028;
+volatile int *periodh = (volatile int *)0x0400002C;
+
+// button #0
+// jonas
+volatile int *button = (volatile int *)0x040000d0;
+volatile int *interruptmask = (volatile int *)0x040000d8; // 2offset
+volatile int *edgecapture = (volatile int *)0x040000dc;
+
+// jonas, same as lab3 but switches
+volatile int *switches = (volatile int *)0x04000010;
+volatile int *switchInterruptmask = (volatile int *)0x04000018;
+volatile int *switchEdgecapture = (volatile int *)0x0400001c;
+
+// cause 16 and 18 from lab 3
+// zixuan
+/* Below is the function that will be called when an interrupt is triggered. */
+void handle_interrupt(unsigned cause)
 {
+    // acknowledge sä att vi hantera
+    // om 16 så gör vi det
+    if (cause == 16)
+    { // jonas
+        // timer
+        *status = 0;
+    }
+
+    if (cause == 17)
+    {
+        int state = 0b1111111111 & *switchEdgecapture;
+
+        switch (state)
+        {
+        case 1:
+            printf("1");
+            break;
+
+        default:
+            printf("no");
+            break;
+        }
+
+        // is the switch rising or falling edge?? or both?
+
+        // reset bit
+        *switchEdgecapture = state;
+    }
+
+    if (cause == 18)
+    {
+        // button
+        *edgecapture = 0b1;
+    }
+}
+
+void init()
+{
+    *interruptmask = 0b1;
+    *edgecapture = 0b1;
+    *switchInterruptmask = 0b1111111111;
+    *switchEdgecapture = 0b1111111111;
+    enable_interrupt();
 }
 
 // TODO

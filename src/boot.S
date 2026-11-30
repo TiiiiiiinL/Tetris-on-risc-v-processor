@@ -125,3 +125,10 @@ _start:
 	jal main
 	
 loop:	j loop
+
+enable_interrupt:
+	csrsi mstatus, 3
+	csrsi mie, 16
+	csrsi mie, 17
+	csrsi mie, 18
+	jr ra
