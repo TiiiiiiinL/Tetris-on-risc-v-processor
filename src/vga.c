@@ -176,13 +176,13 @@ void clearTileOnGame(int horizontalTile, int verticalTile)
 }
 
 //fix color
-void draw2dArray(int Array[20][10])
+void drawPlacedArray(int Array[20][10])
 {
     for (int i = 0; i < 20; i++)
     {
         for (int j = 0; j < 10; j++)
         {
-            drawTileOnGame(i, j, color % 3);
+            drawTileOnGame(i, j, 255);
         }
     }
 }
@@ -226,6 +226,7 @@ void drawQueue(int sprite[4][4], int yOffset)
     drawRect(horizontalPadding + borderLength + 10, screenHeigth / 2 - 20 + (yOffset * 240), 2, 44, colorWhite);
     drawRect(horizontalPadding + borderLength + 52, screenHeigth / 2 - 20 + (yOffset * 240), 2, 44, colorWhite);
 
+    // split funciton
     drawSprite(12, 8 + (yOffset * 30), sprite);
 }
 
@@ -238,7 +239,7 @@ void drawHold()
 void renderFrame()
 {
     *(VGACTRl + 1) = (unsigned int)(VGA + (y_ofs * 240) * 320);
-    *(VGACTRl + 0) = 0;
+    *(VGACTRl) = 0;
     if (y_ofs == 0)
     {
         y_ofs = 1;
@@ -247,4 +248,13 @@ void renderFrame()
     {
         y_ofs = 0;
     }
+}
+
+void coordsToArray(int blockType, int rotation, int forms[7][4][4], int newSprite[4][4]){
+    for (int i = 0; i < 3; i++)
+    {
+        int currentCoords[] = forms[blockType][rotation][i];
+        newSprite[currentCoords[0]][currentCoords[1]] = 1;
+    }
+    
 }
