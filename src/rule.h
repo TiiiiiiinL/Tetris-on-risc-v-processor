@@ -3,12 +3,13 @@
 
 void fisherYates(int tetrisShapes[]);
 void spawn();
-void bool canPlace();
+int canPlace(int type, int rot, int px, int py);
+void lock();
 void moveLeft();
 void moveRight();
 void hardDeop();
 void rotation();
-void bool gameOverCheck();
-
+int gameOverCheck();
+void clearLine(int y);
 
 #endif 

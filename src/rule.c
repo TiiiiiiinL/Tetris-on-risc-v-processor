@@ -46,6 +46,11 @@ void fisherYates(int tetrisShapes[]) {
 void spawn(){
     //anropas efter vi starta spelet och efter den tidigare block har landats
     //kolla vilken form, beroende på form kolla i forms och ta den med rotation 0
+    if (tetrisOrder == 7 ){
+        fisherYates(tetrisShapes);
+        tetrisOrder = 0;
+    }
+    
     if (tetrisOrder < 7) {
         blockType = tetrisShapes[tetrisOrder];
         blockRotation = 0;
@@ -56,24 +61,19 @@ void spawn(){
         //ksk ba liksom basera på block X och Y och sedan plasera alla andra beroende på det
         //om den lika med 0, något lika med forms[0][0][k][] och för k går genom alla 4 och plussa på (0,4)på x och y lägga de???
     }
-
-    if (tetrisOrder == 7 ){
-        fisherYates(tetrisShapes);
-        tetrisOrder = 0;
-    }
 }
 
 
-void bool canPlace(int type, int rot, int px, int py){ 
+int canPlace(int type, int rot, int px, int py){ 
     // ta in vilka värde för att kolla canPlace innan vi kör in riktiga värde
-    bool check = true;
+    int check = 1;
 
     for (int i = 0; i < 4; i++){
         int x = forms[type-1][rot][i][0] + px;
         int y = forms[type-1][rot][i][1] + py;
 
         if(x > 9 || x < 0 || y > 19 || y < 0 || board[y][x] != 0) {
-            check = false; //om ngn av de e false så e det false
+            check = 0; //om ngn av de e false så e det false
             return check;
         }
     } 
@@ -83,15 +83,15 @@ void bool canPlace(int type, int rot, int px, int py){
 void lock() { 
     //det här ska kopplas med canPlace på nåt sätt
     //en block ska lock om block inte kan flyttas ner mer
-    if(!canPlace(blockType, blockRotation, blockX, blockY+1)) {
-        bool canLand = false;
+    if(canPlace(blockType, blockRotation, blockX, blockY+1) == 0) {
+        int canLand = 0;
 
         for (int i = 0; i < 4; i++){
             int y = forms[blockType-1][blockRotation][i][1] + blockY;
             int x = forms[blockType-1][blockRotation][i][0] + blockX;
             
             if (board[y+1][x] != 0){ //den kan inte placeras i luften
-                canLand = true;
+                canLand = 1;
             }
         } 
 
@@ -99,7 +99,7 @@ void lock() {
             int y = forms[blockType-1][blockRotation][i][1] + blockY;
             int x = forms[blockType-1][blockRotation][i][0] + blockX;
             
-            if (canLand){ //den kan inte placeras i luften
+            if (canLand == 1){ //den kan inte placeras i luften
                 board[y][x] = 1;    //behöver vi olika siffror? fråga jonas
             }
         } 
@@ -107,13 +107,13 @@ void lock() {
 }
 
 void moveLeft() {
-    if (canPlace(blockType, blockRotation, blockX-1, blockY)) {
+    if (canPlace(blockType, blockRotation, blockX-1, blockY) == 1) {
         blockX--;
     }
 }
 
 void moveRight() {
-    if (canPlace(blockType, blockRotation, blockX+1, blockY)) {
+    if (canPlace(blockType, blockRotation, blockX+1, blockY) == 1) {
         blockX++;
     }
 }
@@ -127,7 +127,7 @@ void rotation() {
         rot++;
     }
 
-    if(canPlace(blockType, rot, blockX, blockY)) {
+    if(canPlace(blockType, rot, blockX, blockY) == 1) {
         blockRotation = rot;
     }
 }
@@ -136,7 +136,7 @@ void hardDrop() {
     //för alla 4 blockpart
     //om y+1 canPlace så flytta ner en steg tills den inte canPlace och placera på den förra
     //hmmmmmmmmmm
-    if (canPlace(blockType, blockRotation, blockX, blockY+1)) {
+    if (canPlace(blockType, blockRotation, blockX, blockY+1) == 1) {
         blockY++;
         hardDrop();
     }
@@ -153,36 +153,43 @@ void clearLine(int y) { //inputta lägsta randen som ha landat typ
     //gör så med alla rader och sätt rad[0][x] till alla nollor
 
     //kallas varje gång efter placerat en ruta
-    bool fullLine = true;
+    int fullLine = 1;
     for(int x = 0; x < 10; x++) {
         if(board[y][x] == 0) { //om det nån gång finns en värde som är 0, då inte full
-            fullLine = false;
+            fullLine = 0;
         }
     }
 
-    if(fullLine) {
+    if(fullLine == 1) {
         for (int i = y; i > 0; i--) {
-            board[i] = board[i-1];
+            for (int j = 0; j < 9; j++) {
+                board[i][j] = board[i-1][j]; //en for loop
+            }
         }
-        board[0] = [0,0,0,0,0,0,0,0,0,0];
+        for (int k = 0; k < 9; k++) {
+            board[0][k] = 0;
+        } 
         point = point + 100;
         clearLine(y);
     }
 }
 
 
-void bool gameOverCheck() {
-    bool gameCheck = true;
+int gameOverCheck() { //rework, förlora om man inte kan spawna
+    int gameCheck = 1;
     for (int i = 0; i < 10; i++) {
         if (board[0][i] != 0){
-            gameCheck = false; //gameOver
+            gameCheck = 0; //gameOver
             point = 0;
         }
     }
-    return gamecheck;
+    return gameCheck;
 }
 
-int forms[7][4][4][2]{ //blockType, blockrotation(moturs), blocktile, block coordinate
+
+
+
+int forms[7][4][4][2] = { //blockType, blockrotation(moturs), blocktile, block coordinate
     { // 0, O 
         { {0,0}, {1,0}, {0,1}, {1,1} },
         { {0,0}, {1,0}, {0,1}, {1,1} },
@@ -212,7 +219,7 @@ int forms[7][4][4][2]{ //blockType, blockrotation(moturs), blocktile, block coor
         { {1,0}, {1,1}, {1,2}, {2,2} },
         { {0,1}, {1,1}, {2,1}, {0,2} },
         { {0,0}, {1,0}, {1,1}, {1,2} }
-    }    
+    },    
     { // L
         { {0,0}, {0,1}, {1,1}, {2,1} },
         { {1,0}, {2,0}, {1,1}, {1,2} },
@@ -224,6 +231,9 @@ int forms[7][4][4][2]{ //blockType, blockrotation(moturs), blocktile, block coor
         { {1,0}, {1,1}, {2,1}, {1,2} },
         { {0,1}, {1,1}, {2,1}, {1,2} },
         { {1,0}, {0,1}, {1,1}, {1,2} }
-    },};
+    }
+};
+
+    
 
 
