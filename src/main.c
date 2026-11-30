@@ -7,7 +7,6 @@ extern void enable_interrupt();
 // star spel, fisheryates, spawn, (actions som triggrar annat i rule ),  lock, clearLine, gameOverCheck, spawn, repeat
 
 
-void handle_interrupt(unsigned _irq)
 // zixuan n jonas
 volatile int *status = (volatile int *)0x04000020;
 volatile int *control = (volatile int *)0x04000024;

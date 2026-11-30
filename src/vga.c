@@ -175,7 +175,7 @@ void clearTileOnGame(int horizontalTile, int verticalTile)
     drawRect(x, y, tileSize, tileSize, 0);
 }
 
-//fix color
+// fix color
 void drawPlacedArray(int Array[20][10])
 {
     for (int i = 0; i < 20; i++)
@@ -250,11 +250,11 @@ void renderFrame()
     }
 }
 
-void coordsToArray(int blockType, int rotation, int forms[7][4][4], int newSprite[4][4]){
+void coordsToArray(int blockType, int rotation, int forms[7][4][4], int newSprite[4][4])
+{
     for (int i = 0; i < 3; i++)
     {
-        int currentCoords[] = forms[blockType][rotation][i];
+        int currentCoords[4] = forms[blockType][rotation][i];
         newSprite[currentCoords[0]][currentCoords[1]] = 1;
     }
-    
 }
