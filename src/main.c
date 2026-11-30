@@ -1,5 +1,9 @@
 #include "vga.h"
 
+
+// star spel, fisheryates, spawn, (actions som triggrar annat i rule ),  lock, clearLine, gameOverCheck, spawn, repeat
+
+
 void handle_interrupt(unsigned _irq)
 {
 }
