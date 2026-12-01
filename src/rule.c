@@ -63,7 +63,7 @@ int forms[7][4][4][2] = { //blockType, blockrotation(moturs), blocktile, block c
         { {0,1}, {1,1}, {2,1}, {2,2} },
         { {1,0}, {1,1}, {0,2}, {1,2} }
     },
-    { // 7, T
+    { // 6, T
         { {1,0}, {0,1}, {1,1}, {2,1} },
         { {1,0}, {1,1}, {2,1}, {1,2} },
         { {0,1}, {1,1}, {2,1}, {1,2} },
@@ -72,7 +72,7 @@ int forms[7][4][4][2] = { //blockType, blockrotation(moturs), blocktile, block c
 };
 
     
-int tetrisShapes[7] = {1,2,3,4,5,6,7}; //se nedan för nummer motsvarar
+int tetrisShapes[7] = {0,1,2,3,4,5,6}; //se nedan för nummer motsvarar
 
 
 void fisherYates() {
@@ -116,8 +116,8 @@ int canPlace(int type, int rot, int px, int py){
     int check = 1;
 
     for (int i = 0; i < 4; i++){
-        int x = forms[type-1][rot][i][0] + px;
-        int y = forms[type-1][rot][i][1] + py;
+        int x = forms[type][rot][i][0] + px;
+        int y = forms[type][rot][i][1] + py;
 
         if(x > 9 || x < 0 || y > 19 || y < 0 || board[y][x] != 0) {
             check = 0; //om ngn av de e false så e det false
@@ -130,15 +130,16 @@ int canPlace(int type, int rot, int px, int py){
 void lock() { 
     //det här ska kopplas med canPlace på nåt sätt
     //en block ska lock om block inte kan flyttas ner mer
+    int bottomLineNr = 0;
+   
     if(canPlace(blockType, blockRotation, blockX, blockY+1) == 0) {
         int canLand = 0;
-        int bottomLineNr = 0;
 
         for (int i = 0; i < 4; i++){
-            int y = forms[blockType-1][blockRotation][i][1] + blockY;
-            int x = forms[blockType-1][blockRotation][i][0] + blockX;
+            int y = forms[blockType][blockRotation][i][1] + blockY;
+            int x = forms[blockType][blockRotation][i][0] + blockX;
             
-            if (board[y+1][x] != 0 || y == 19){ //den kan inte placeras i luften
+            if (y == 19 || board[y+1][x] != 0){ //den kan inte placeras i luften
                 canLand = 1; //rework eller att den landa på golvet
             }
             if (bottomLineNr < y) {
@@ -147,14 +148,18 @@ void lock() {
         } 
 
         for (int i = 0; i < 4; i++){
-            int y = forms[blockType-1][blockRotation][i][1] + blockY;
-            int x = forms[blockType-1][blockRotation][i][0] + blockX;
+            int y = forms[blockType][blockRotation][i][1] + blockY;
+            int x = forms[blockType][blockRotation][i][0] + blockX;
             
             if (canLand == 1){ //den kan inte placeras i luften
                 board[y][x] = 1;    //behöver vi olika siffror? fråga jonas
             }
         } 
-        clearLine(bottomLineNr);
+        clearLine(bottomLineNr-3);
+        clearLine(bottomLineNr-2);
+        clearLine(bottomLineNr-1);
+        clearLine(bottomLineNr); //uppifrån ner så kan man undvika problem som att 2rad full efter varandra men faller ner och d blir vårt att kontrollera
+        bottomLineNr = 0;
         gameOverCheck();
         spawn();
     }
@@ -178,7 +183,7 @@ void rotationEgdeCheck(int rot) {
     for (int i = 0; i < 4; i++){
         int x = forms[blockType][rot][i][0] + blockX;
         //jag tro lowk att vi inte kommer gå öer gränser på höger sidan
-        if (x > 9) {
+        if (x > 9 && canPlace(blockType, blockRotation, blockX-1, blockY) == 1) {
             blockX--;
             rotationEgdeCheck(rot);
         }
@@ -240,13 +245,15 @@ void clearLine(int y) { //inputta lägsta randen som ha landat typ
             board[0][k] = 0;
         } 
         point = point + 100;
-        clearLine(y);
-        clearLine(y+1);
+        //clearLine(y);
+        //clearLine(y+1);
     }
 }
 
 void timeToMove() {
-    blockY++;
+    if (canPlace(blockType, blockRotation, blockX, blockY+1) == 1) {
+        blockY++;
+    }
     lock(); // kolla om den behöver låsas
 }
 
