@@ -7,7 +7,7 @@ int canPlace(int type, int rot, int px, int py);
 void lock();
 void moveLeft();
 void moveRight();
-void hardDeop();
+void hardDrop();
 void rotation();
 int gameOverCheck();
 void timeToMove();

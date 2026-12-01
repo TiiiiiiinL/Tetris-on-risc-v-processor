@@ -39,7 +39,7 @@ void handle_interrupt(unsigned cause)
         timeToMove();
     }
 
-    if (cause == 17)
+    if (cause == 17) //behöver rising edge
     {
         int state = 0b1111111111 & *switchEdgecapture;
 
@@ -47,10 +47,18 @@ void handle_interrupt(unsigned cause)
 
         switch (state)
         {
-        case 1:
+        case 1://right
             print("1");
+            moveRight();
             break;
-
+        case 2: //left
+            print("2");
+            moveLeft();
+            break;
+        case 4: //rotate
+            print("3");
+            rotation();
+            break;
         default:
             print("no");
             break;
@@ -62,10 +70,11 @@ void handle_interrupt(unsigned cause)
         *switchEdgecapture = state;
     }
 
-    if (cause == 18)
+    if (cause == 18) //hard drop, se till att den bara ska va rising egde
     {
         *edgecapture = *edgecapture & 0b1;
         print("button");
+        hardDrop();
         // button
     }
 }
