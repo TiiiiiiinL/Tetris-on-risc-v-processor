@@ -22,8 +22,8 @@ volatile int *switches = (volatile int *)0x04000010;
 volatile int *switchInterruptmask = (volatile int *)0x04000018;
 volatile int *switchEdgecapture = (volatile int *)0x0400001c;
 
-int frameNeedsToChange = 0;
-int sprite[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
+volatile int frameNeedsToChange = 0;
+volatile int sprite[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
 
 // cause 16 and 18 from lab 3
 // zixuan
@@ -127,18 +127,20 @@ int main()
     
 
 
-// star spel, fisheryates, spawn, (actions som triggrar annat i rule ),  lock, clearLine, gameOverCheck, spawn, repeat
+    // star spel, fisheryates, spawn, (actions som triggrar annat i rule ),  lock, clearLine, gameOverCheck, spawn, repeat
     
-
 
     // clear screen
     clearBuffer();
 
     // draw border on first frame
     drawBorder(0);
+    drawBorder(240);
+
     // draw queue on first frame with sprite in it
     drawQueue(sprite, 0);
 
+    /*
     // draw TEMPORARY random filled in tiles on frame 1
     for (int i = 0; i < 10; i++)
     {
@@ -156,6 +158,7 @@ int main()
             drawTileOnGame(i, j + tileFrameOffset, i % 3);
         }
     }
+    */
 
     fisherYates();
     spawn();
@@ -165,20 +168,28 @@ int main()
     {
         if (frameNeedsToChange == 1) {
             frameNeedsToChange = 0;
-            coordsToSprite();
+            
+
             // kolla vilken frame att rita på.
             if (currentFrame == 0)
             {
                 // ta bort gammal sprite
                 clearSprite(currentSpriteLastX, currentSpriteY, sprite);
                 // upddatera sprite postition
+                currentSpriteLastX = currentSpriteX;
+                currentSpriteX = blockX;
+                currentSpriteY = blockY;
+                coordsToSprite();
+
+                /*
                 currentSpriteX = currentSpriteX + 1;
                 currentSpriteLastX = currentSpriteLastX + 1;
+                */
                 // rita nya sprite
                 drawSprite(currentSpriteX, currentSpriteY, sprite);
                 // rita om border, queue TEMPORÄRT
-                drawBorder(0);
-                drawQueue(sprite, 0);
+                //drawBorder(0);
+                drawQueue(sprite, 0);  //ksk ändras till att göra det efter varje spawn bara
 
                 // byt frame/ render nya frame
                 renderFrame();
@@ -192,10 +203,17 @@ int main()
             }
             else {
                 clearSprite(currentSpriteLastX, currentSpriteY + tileFrameOffset, sprite);
+                currentSpriteLastX = currentSpriteX;
+                currentSpriteX = blockX;
+                currentSpriteY = blockY;
+                coordsToSprite();
+
+                /*
                 currentSpriteX = currentSpriteX + 1;
                 currentSpriteLastX = currentSpriteLastX + 1;
+                */
                 drawSprite(currentSpriteX, currentSpriteY + tileFrameOffset, sprite);
-                drawBorder(240);
+                //drawBorder(240);
                 drawQueue(sprite, 1);
                 renderFrame();
                 currentFrame--;
@@ -210,15 +228,15 @@ int main()
 }
 
 void coordsToSprite() {
-    for (int i = 0; i < 3; i++) {       
-        for (int j = 0; i < 3; i++) {
+    for (int i = 0; i < 4; i++) {       
+        for (int j = 0; j < 4; j++) {
             sprite[i][j] = 0;
         }
     }
-    for (int i = 0; i < 3; i++) {
-        int x = forms[blockType-1][blockRotation][i][0];
-        int y = forms[blockType-1][blockRotation][i][1];
-        sprite[y][x] = 1;
+    for (int i = 0; i < 4; i++) {
+        int x = forms[blockType][blockRotation][i][0];
+        int y = forms[blockType][blockRotation][i][1];
+        sprite[x][y] = 1;
     }
 }
 
