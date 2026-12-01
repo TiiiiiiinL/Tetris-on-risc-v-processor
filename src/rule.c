@@ -237,6 +237,11 @@ void clearLine(int y) { //inputta lägsta randen som ha landat typ
     }
 }
 
+void timeToMove() {
+    blockY++;
+    lock(); // kolla om den behöver låsas
+}
+
 
 int gameOverCheck() { 
     int gameCheck = 1;

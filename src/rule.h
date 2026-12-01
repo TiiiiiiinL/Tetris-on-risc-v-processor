@@ -10,6 +10,7 @@ void moveRight();
 void hardDeop();
 void rotation();
 int gameOverCheck();
+void timeToMove();
 void clearLine(int y);
 
 #endif 

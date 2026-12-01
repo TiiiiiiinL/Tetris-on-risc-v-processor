@@ -8,7 +8,7 @@ extern void enable_interrupt();
 // star spel, fisheryates, spawn, (actions som triggrar annat i rule ),  lock, clearLine, gameOverCheck, spawn, repeat
 
 // zixuan n jonas
-volatile int *status = (volatile int *)0x04000020;
+volatile int *status = (volatile int *)0x04000020;  //timeout
 volatile int *control = (volatile int *)0x04000024;
 volatile int *periodl = (volatile int *)0x04000028;
 volatile int *periodh = (volatile int *)0x0400002C;
@@ -35,6 +35,8 @@ void handle_interrupt(unsigned cause)
     { // jonas
         // timer
         *status = 0;
+        //anropa en funktion som gör att blockY + 1
+        timeToMove();
     }
 
     if (cause == 17)
