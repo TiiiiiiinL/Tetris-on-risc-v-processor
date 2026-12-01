@@ -1,6 +1,15 @@
 #ifndef RULE_H
 #define RULE_H
 
+extern int board[20][10];
+extern int blockType; 
+extern int blockRotation;
+extern int blockX;
+extern int blockY;
+extern int tetrisOrder = 0;
+extern int point = 0;
+extern int forms[7][4][4][2];
+
 void fisherYates();
 void spawn();
 int canPlace(int type, int rot, int px, int py);

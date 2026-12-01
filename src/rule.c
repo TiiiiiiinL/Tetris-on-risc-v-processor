@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include "rule.h"
 /*
 TODO:
 Blocks //
