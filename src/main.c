@@ -70,6 +70,12 @@ void handle_interrupt(unsigned cause)
 
 void init()
 {
+    // period 30 miljoner tror jag det var i lab 3, 1 sek
+    *periodl = 0b1100011010111111;
+    *periodh = 0b101101;
+
+    *control = 0b111;
+
     *interruptmask = 0b1;
     *switchInterruptmask = 0b1111111111;
     enable_interrupt();
@@ -83,7 +89,10 @@ void init()
 
 int main()
 {
+    // interuppt
     init();
+
+    // setup
     int tileFrameOffset = 30;
     int currentSpriteX = 0;
     int currentSpriteLastX = -1;
@@ -93,6 +102,7 @@ int main()
     clearBuffer();
     drawBorder(0);
     drawQueue(sprite, 0);
+
     for (int i = 0; i < 10; i++)
     {
         for (int j = 5; j < 20; j++)
@@ -109,6 +119,9 @@ int main()
         }
     }
 
+    // i while loopen kolla efter
+    // kör logiken i ordning?
+    
     while (1)
     {
         if (currentFrame == 0)
