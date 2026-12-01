@@ -249,7 +249,7 @@ void renderFrame()
         y_ofs = 0;
     }
 }
-
+/*
 void coordsToArray(int blockType, int rotation, int forms[7][4][4], int newSprite[4][4])
 {
     for (int i = 0; i < 3; i++)
@@ -258,3 +258,4 @@ void coordsToArray(int blockType, int rotation, int forms[7][4][4], int newSprit
         newSprite[currentCoords[0]][currentCoords[1]] = 1;
     }
 }
+*/

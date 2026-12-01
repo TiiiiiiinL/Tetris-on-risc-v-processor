@@ -1,11 +1,11 @@
+extern void print(const char *);
 extern void enable_interrupt();
 #include "vga.h"
 #include "rule.h"
 #include <stdio.h>
-
+#include <stdlib.h>
 
 // star spel, fisheryates, spawn, (actions som triggrar annat i rule ),  lock, clearLine, gameOverCheck, spawn, repeat
-
 
 // zixuan n jonas
 volatile int *status = (volatile int *)0x04000020;
@@ -41,14 +41,16 @@ void handle_interrupt(unsigned cause)
     {
         int state = 0b1111111111 & *switchEdgecapture;
 
+        // state blir alla switches oavsett just nu
+
         switch (state)
         {
         case 1:
-            printf("1");
+            print("1");
             break;
 
         default:
-            printf("no");
+            print("no");
             break;
         }
 
@@ -60,17 +62,16 @@ void handle_interrupt(unsigned cause)
 
     if (cause == 18)
     {
+        *edgecapture = *edgecapture & 0b1;
+        print("button");
         // button
-        *edgecapture = 0b1;
     }
 }
 
 void init()
 {
     *interruptmask = 0b1;
-    *edgecapture = 0b1;
     *switchInterruptmask = 0b1111111111;
-    *switchEdgecapture = 0b1111111111;
     enable_interrupt();
 }
 
@@ -82,6 +83,7 @@ void init()
 
 int main()
 {
+    init();
     int tileFrameOffset = 30;
     int currentSpriteX = 0;
     int currentSpriteLastX = -1;
