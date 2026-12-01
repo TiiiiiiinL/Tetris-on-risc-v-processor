@@ -164,6 +164,19 @@ void moveRight() {
     }
 }
 
+void rotationEgdeCheck(int rot) {
+    //kolla om vi e på höger sidan eller vänster
+    //kolla om vi har ngt block som e utanför gränsen
+    for (int i = 0; i < 4; i++){
+        int x = forms[blockType][rot][i][0] + blockX;
+        //jag tro lowk att vi inte kommer gå öer gränser på höger sidan
+        if (x > 9) {
+            blockX--;
+            rotationEgdeCheck(rot);
+        }
+    }
+}
+
 void rotation() {
     int rot = blockRotation;
     if (rot == 3) {
@@ -179,21 +192,6 @@ void rotation() {
         blockRotation = rot;
     }
 }
-
-void rotationEgdeCheck(int rot) {
-    //kolla om vi e på höger sidan eller vänster
-    //kolla om vi har ngt block som e utanför gränsen
-    for (int i = 0; i < 4; i++){
-        int x = forms[blockType][rot][i][0] + blockX;
-        //jag tro lowk att vi inte kommer gå öer gränser på höger sidan
-        if (x > 9) {
-            blockX--;
-            rotationEgdeCheck(rot);
-        }
-    }
-}
-
-
 
 void hardDrop() {
     //för alla 4 blockpart
