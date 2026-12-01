@@ -8,7 +8,7 @@ extern void enable_interrupt();
 // star spel, fisheryates, spawn, (actions som triggrar annat i rule ),  lock, clearLine, gameOverCheck, spawn, repeat
 
 // zixuan n jonas
-volatile int *status = (volatile int *)0x04000020;  //timeout
+volatile int *status = (volatile int *)0x04000020; // timeout
 volatile int *control = (volatile int *)0x04000024;
 volatile int *periodl = (volatile int *)0x04000028;
 volatile int *periodh = (volatile int *)0x0400002C;
@@ -35,13 +35,14 @@ void handle_interrupt(unsigned cause)
     { // jonas
         // timer
         *status = 0;
-        //anropa en funktion som gör att blockY + 1
+        // anropa en funktion som gör att blockY + 1
         timeToMove();
     }
 
     if (cause == 17)
     {
         int state = 0b1111111111 & *switchEdgecapture;
+        *switchEdgecapture = state;
 
         // state blir alla switches oavsett just nu
 
@@ -59,7 +60,6 @@ void handle_interrupt(unsigned cause)
         // is the switch rising or falling edge?? or both?
 
         // reset bit
-        *switchEdgecapture = state;
     }
 
     if (cause == 18)
@@ -91,20 +91,36 @@ void init()
 
 int main()
 {
-    // interuppt
+    // start interuppt
     init();
 
-    // setup
+    // setup drawing variables
+
+    // how far between the two frames in tiles (30 * 8 = 240px)
     int tileFrameOffset = 30;
+
+    // x axis of sprite
     int currentSpriteX = 0;
     int currentSpriteLastX = -1;
+
+    // y axis of sprite
     int currentSpriteY = 0;
+
+    // current drawing frame
     int currentFrame = 0;
+
+    // a random sprite which is a t piece in this case, used to test drawing
     int sprite[4][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {0, 1, 0, 0}, {0, 0, 0, 0}};
+
+    // clear screen
     clearBuffer();
+
+    // draw border on first frame
     drawBorder(0);
+    // draw queue on first frame with sprite in it
     drawQueue(sprite, 0);
 
+    // draw TEMPORARY random filled in tiles on frame 1
     for (int i = 0; i < 10; i++)
     {
         for (int j = 5; j < 20; j++)
@@ -113,6 +129,7 @@ int main()
         }
     }
 
+    // draw TEMPORARY filled in tiles on frame two
     for (int i = 0; i < 10; i++)
     {
         for (int j = 5; j < 20; j++)
@@ -121,27 +138,34 @@ int main()
         }
     }
 
-    // i while loopen kolla efter
-    // kör logiken i ordning?
-    
+    // hela tiden
     while (1)
     {
+        // kolla vilken frame att rita på.
         if (currentFrame == 0)
         {
+            // ta bort gammal sprite
             clearSprite(currentSpriteLastX, currentSpriteY, sprite);
+            // upddatera sprite postition
             currentSpriteX = currentSpriteX + 1;
             currentSpriteLastX = currentSpriteLastX + 1;
+            // rita nya sprite
             drawSprite(currentSpriteX, currentSpriteY, sprite);
+            // rita om border, queue TEMPORÄRT
             drawBorder(0);
             drawQueue(sprite, 0);
+
+            // byt frame/ render nya frame
             renderFrame();
+            // uppdatera frame variable till andra
             currentFrame++;
+            // delay i typ 1-2 sekunder
             for (int i = 0; i < 10000000; i++)
             {
                 asm volatile("nop");
             }
         }
-        // else
+        else
         {
 
             clearSprite(currentSpriteLastX, currentSpriteY + tileFrameOffset, sprite);
