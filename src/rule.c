@@ -136,7 +136,7 @@ void lock() {
             int y = forms[blockType-1][blockRotation][i][1] + blockY;
             int x = forms[blockType-1][blockRotation][i][0] + blockX;
             
-            if (board[y+1][x] != 0){ //den kan inte placeras i luften
+            if (board[y+1][x] != 0 || y == 19){ //den kan inte placeras i luften
                 canLand = 1; //rework eller att den landa på golvet
             }
         } 
@@ -172,11 +172,28 @@ void rotation() {
     else {
         rot++;
     }
+    rotationEgdeCheck(rot);
 
+    //här placeras rotation check för att vi ska kolla om vi ska ändra X och Y
     if(canPlace(blockType, rot, blockX, blockY) == 1) {
         blockRotation = rot;
     }
 }
+
+void rotationEgdeCheck(int rot) {
+    //kolla om vi e på höger sidan eller vänster
+    //kolla om vi har ngt block som e utanför gränsen
+    for (int i = 0; i < 4; i++){
+        int x = forms[blockType][rot][i][0] + blockX;
+        //jag tro lowk att vi inte kommer gå öer gränser på höger sidan
+        if (x > 9) {
+            blockX--;
+            rotationEgdeCheck(rot);
+        }
+    }
+}
+
+
 
 void hardDrop() {
     //för alla 4 blockpart
@@ -221,14 +238,14 @@ void clearLine(int y) { //inputta lägsta randen som ha landat typ
 }
 
 
-int gameOverCheck() { //rework, förlora om man inte kan spawna
+int gameOverCheck() { 
     int gameCheck = 1;
-    for (int i = 0; i < 10; i++) {
-        if (board[0][i] != 0){
-            gameCheck = 0; //gameOver
-            point = 0;
-        }
+    
+    if (board[0][4] != 0 && board[0][5] != 0){ //skulle vara bättre om det gick typ try(spawn)??
+        gameCheck = 0; //gameOver
+        point = 0;
     }
+    
     return gameCheck;
 }
 
