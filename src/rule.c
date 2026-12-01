@@ -74,7 +74,7 @@ int forms[7][4][4][2] = { //blockType, blockrotation(moturs), blocktile, block c
 int tetrisShapes[7] = {1,2,3,4,5,6,7}; //se nedan för nummer motsvarar
 
 
-void fisherYates(int tetrisShapes[]) {
+void fisherYates() {
     //bestämmer vilken ordning block landa
     //landa alla en gång och sen igen när vi är klar
     for (int i = 6; i > 0; i--) {
@@ -131,6 +131,7 @@ void lock() {
     //en block ska lock om block inte kan flyttas ner mer
     if(canPlace(blockType, blockRotation, blockX, blockY+1) == 0) {
         int canLand = 0;
+        int bottomLineNr = 0;
 
         for (int i = 0; i < 4; i++){
             int y = forms[blockType-1][blockRotation][i][1] + blockY;
@@ -138,6 +139,9 @@ void lock() {
             
             if (board[y+1][x] != 0 || y == 19){ //den kan inte placeras i luften
                 canLand = 1; //rework eller att den landa på golvet
+            }
+            if (bottomLineNr < y) {
+                bottomLineNr = y;
             }
         } 
 
@@ -149,6 +153,9 @@ void lock() {
                 board[y][x] = 1;    //behöver vi olika siffror? fråga jonas
             }
         } 
+        clearLine(bottomLineNr);
+        gameOverCheck();
+        spawn();
     }
 }
 
@@ -215,6 +222,7 @@ void clearLine(int y) { //inputta lägsta randen som ha landat typ
 
     //kallas varje gång efter placerat en ruta
     int fullLine = 1;
+    
     for(int x = 0; x < 10; x++) {
         if(board[y][x] == 0) { //om det nån gång finns en värde som är 0, då inte full
             fullLine = 0;
@@ -232,6 +240,7 @@ void clearLine(int y) { //inputta lägsta randen som ha landat typ
         } 
         point = point + 100;
         clearLine(y);
+        clearLine(y+1);
     }
 }
 

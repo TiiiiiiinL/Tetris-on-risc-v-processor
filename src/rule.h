@@ -1,7 +1,7 @@
 #ifndef RULE_H
 #define RULE_H
 
-void fisherYates(int tetrisShapes[]);
+void fisherYates();
 void spawn();
 int canPlace(int type, int rot, int px, int py);
 void lock();
