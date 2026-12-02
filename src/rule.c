@@ -288,12 +288,13 @@ int gameOverCheck()
 { // en restart funktion
     int gameCheck = 1;
 
+    
     if (board[0][4] != 0 && board[0][5] != 0)
     {                  // skulle vara bättre om det gick typ try(spawn)??
         gameCheck = 0; // gameOver
         point = 0;
     }
-
+    
     return gameCheck;
 }
 

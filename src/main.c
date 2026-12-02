@@ -129,8 +129,8 @@ int main()
     // current drawing frame
     int currentFrame = 0;
 
-    int lastSprite0[4][4] = {0};   
-    int lastSprite1[4][4] = {0};
+    int lastSprite0[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};   
+    int lastSprite1[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
     // a random sprite which is a t piece in this case, used to test drawing
 
     // star spel, fisheryates, spawn, (actions som triggrar annat i rule ),  lock, clearLine, gameOverCheck, spawn, repeat
@@ -213,6 +213,7 @@ int main()
 
                 // byt frame/ render nya frame
                 renderFrame();
+                drawPlacedArray();
                 // uppdatera frame variable till andra
                 currentFrame++;
                 /*
@@ -245,11 +246,18 @@ int main()
                 clearQueue(1);
                 drawQueue(sprite, 1);
                 renderFrame();
+                drawPlacedArray();
+
                 currentFrame--;
                 /*
                 for (int i = 0; i < 10000000; i++) {
                     asm volatile("nop");
                 }*/
+            }
+            if (gameOverCheck == 1) {
+                while(1) {
+                    print("GAMEOVER");
+                }
             }
         }
     }
