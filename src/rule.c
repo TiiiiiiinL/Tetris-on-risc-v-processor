@@ -177,7 +177,7 @@ void moveRight() {
     }
 }
 
-void rotationEgdeCheck(int rot) {
+void rotationEgdeCheck(int rot) { //undersök om det behövvs vid botten och vänster
     //kolla om vi e på höger sidan eller vänster
     //kolla om vi har ngt block som e utanför gränsen
     for (int i = 0; i < 4; i++){
@@ -258,7 +258,7 @@ void timeToMove() {
 }
 
 
-int gameOverCheck() { 
+int gameOverCheck() {  //en restart funktion
     int gameCheck = 1;
     
     if (board[0][4] != 0 && board[0][5] != 0){ //skulle vara bättre om det gick typ try(spawn)??
@@ -268,6 +268,12 @@ int gameOverCheck() {
     
     return gameCheck;
 }
+
+
+//combo?
+
+//
+
 
 
 

@@ -85,7 +85,7 @@ void handle_interrupt(unsigned cause)
     }
 }
 
-void init()
+void init() //behöver resättas ig maybe
 {
     // period 30 miljoner tror jag det var i lab 3, 1 sek
     *periodl = 0b1100011010111111;
