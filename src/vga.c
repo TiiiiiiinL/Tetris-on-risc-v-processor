@@ -259,3 +259,20 @@ void coordsToArray(int blockType, int rotation, int forms[7][4][4], int newSprit
     }
 }
 */
+//börja på 20 80
+
+int jonasX = 20;
+int jonasY = 80;
+void picJonas () {
+    putPixel(jonasX + 8, jonasY, 2);
+    drawRect(jonasX + 8, jonasY, 10, 10, 2);
+
+}
+
+
+
+
+
+
+
+
