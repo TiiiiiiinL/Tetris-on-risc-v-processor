@@ -279,7 +279,9 @@ void timeToMove()
     {
         blockY++;
     }
-    lock(); // kolla om den behöver låsas
+    else {
+        lock();
+    } // kolla om den behöver låsas
 }
 
 int gameOverCheck()

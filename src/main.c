@@ -65,12 +65,14 @@ void handle_interrupt(unsigned cause)
         {
             print("2");
             moveLeft();
+            frameNeedsToChange = 1;
         } // left
 
         if (state & 0b100)
         {
             print("3");
             rotation();
+            frameNeedsToChange = 1;
         } // rotate
 
         // is the switch rising or falling edge?? or both?
@@ -127,6 +129,8 @@ int main()
     // current drawing frame
     int currentFrame = 0;
 
+    int lastSprite0[4][4] = {0};   
+    int lastSprite1[4][4] = {0};
     // a random sprite which is a t piece in this case, used to test drawing
 
     // star spel, fisheryates, spawn, (actions som triggrar annat i rule ),  lock, clearLine, gameOverCheck, spawn, repeat
@@ -181,15 +185,21 @@ int main()
             // kolla vilken frame att rita på.
             if (currentFrame == 0)
             {
+                
                 // ta bort gammal sprite
-                clearSprite(currentSpriteLastX, currentSpriteLastY, sprite);
+                clearSprite(currentSpriteLastX, currentSpriteLastY, lastSprite0);
+                
                 // upddatera sprite postition
                 currentSpriteLastX = currentSpriteX;
                 currentSpriteLastY = currentSpriteY;
                 currentSpriteX = blockX;
                 currentSpriteY = blockY;
                 coordsToSprite();
-
+                for (int i = 0; i < 4; i++) {
+                    for (int j = 0; j < 4; j++) {
+                        lastSprite0[i][j] = sprite[i][j];
+                    }
+                }
                 /*
                 currentSpriteX = currentSpriteX + 1;
                 currentSpriteLastX = currentSpriteLastX + 1;
@@ -213,13 +223,19 @@ int main()
             }
             else
             {
-                clearSprite(currentSpriteLastX, currentSpriteLastY + tileFrameOffset, sprite);
+                
+                clearSprite(currentSpriteLastX, currentSpriteLastY + tileFrameOffset, lastSprite1);
+                
                 currentSpriteLastX = currentSpriteX;
                 currentSpriteLastY = currentSpriteY;
                 currentSpriteX = blockX;
                 currentSpriteY = blockY;
                 coordsToSprite();
-
+                for (int i = 0; i < 4; i++) {
+                    for (int j = 0; j < 4; j++) {
+                        lastSprite1[i][j] = sprite[i][j];
+                    }
+                }
                 /*
                 currentSpriteX = currentSpriteX + 1;
                 currentSpriteLastX = currentSpriteLastX + 1;
