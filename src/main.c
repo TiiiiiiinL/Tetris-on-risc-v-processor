@@ -10,6 +10,7 @@ volatile int *status = (volatile int *)0x04000020; // timeout
 volatile int *control = (volatile int *)0x04000024;
 volatile int *periodl = (volatile int *)0x04000028;
 volatile int *periodh = (volatile int *)0x0400002C;
+volatile int *snapl = (volatile int *)0x04000030;
 
 // button #0
 // jonas
@@ -23,7 +24,9 @@ volatile int *switchInterruptmask = (volatile int *)0x04000018;
 volatile int *switchEdgecapture = (volatile int *)0x0400001c;
 
 volatile int frameNeedsToChange = 0;
-volatile int sprite[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
+
+int timerColor = 0;
+int blockSwitchInterrupt = 0;
 
 // cause 16 and 18 from lab 3
 // zixuan
@@ -36,46 +39,46 @@ void handle_interrupt(unsigned cause)
     { // jonas
         // timer
         *status = 0;
+        timerColor = (timerColor + 1) % 3;
+
         // anropa en funktion som gör att blockY + 1
         timeToMove();
         frameNeedsToChange = 1;
     }
 
-    if (cause == 17) //behöver rising edge
+    if (cause == 17) // behöver rising edge
     {
         int state = 0b1111111111 & *switchEdgecapture;
+
         *switchEdgecapture = state;
 
         // state blir alla switches oavsett just nu
 
-        switch (state)
+        if (state & 0b001)
         {
-        case 1://right
             print("1");
             moveRight();
             frameNeedsToChange = 1;
-            break;
-        case 2: //left
+        } // right
+
+        if (state & 0b010)
+        {
             print("2");
             moveLeft();
-            frameNeedsToChange = 1;
-            break;
-        case 4: //rotate
+        } // left
+
+        if (state & 0b100)
+        {
             print("3");
             rotation();
-            frameNeedsToChange = 1;
-            break;
-        default:
-            print("no");
-            break;
-        }
+        } // rotate
 
         // is the switch rising or falling edge?? or both?
 
         // reset bit
     }
 
-    if (cause == 18) //hard drop, se till att den bara ska va rising egde
+    if (cause == 18) // hard drop, se till att den bara ska va rising egde
     {
         *edgecapture = *edgecapture & 0b1;
         print("button");
@@ -85,11 +88,11 @@ void handle_interrupt(unsigned cause)
     }
 }
 
-void init() //behöver resättas ig maybe
+void init() // behöver resättas ig maybe
 {
     // period 30 miljoner tror jag det var i lab 3, 1 sek
     *periodl = 0b1100011010111111;
-    *periodh = 0b101101;
+    *periodh = 0b11111111;
 
     *control = 0b111;
 
@@ -114,21 +117,19 @@ int main()
     int tileFrameOffset = 30;
 
     // x axis of sprite
-    int currentSpriteX = 0;
-    int currentSpriteLastX = -1;
+    int currentSpriteX;
+    int currentSpriteLastX;
 
     // y axis of sprite
-    int currentSpriteY = 0;
+    int currentSpriteY;
+    int currentSpriteLastY;
 
     // current drawing frame
     int currentFrame = 0;
 
     // a random sprite which is a t piece in this case, used to test drawing
-    
-
 
     // star spel, fisheryates, spawn, (actions som triggrar annat i rule ),  lock, clearLine, gameOverCheck, spawn, repeat
-    
 
     // clear screen
     clearBuffer();
@@ -136,9 +137,6 @@ int main()
     // draw border on first frame
     drawBorder(0);
     drawBorder(240);
-
-    // draw queue on first frame with sprite in it
-    drawQueue(sprite, 0);
 
     /*
     // draw TEMPORARY random filled in tiles on frame 1
@@ -162,21 +160,32 @@ int main()
 
     fisherYates();
     spawn();
+    currentSpriteX = blockX;
+    currentSpriteY = blockY;
+    currentSpriteLastX = currentSpriteX;
+    currentSpriteLastY = currentSpriteY;
+
+    coordsToSprite();
+
+    // draw queue on first frame with sprite in it
+    drawQueue(sprite, 0);
+    frameNeedsToChange = 1;
 
     // hela tiden
     while (1)
     {
-        if (frameNeedsToChange == 1) {
+        if (frameNeedsToChange == 1)
+        {
             frameNeedsToChange = 0;
-            
 
             // kolla vilken frame att rita på.
             if (currentFrame == 0)
             {
                 // ta bort gammal sprite
-                clearSprite(currentSpriteLastX, currentSpriteY, sprite);
+                clearSprite(currentSpriteLastX, currentSpriteLastY, sprite);
                 // upddatera sprite postition
                 currentSpriteLastX = currentSpriteX;
+                currentSpriteLastY = currentSpriteY;
                 currentSpriteX = blockX;
                 currentSpriteY = blockY;
                 coordsToSprite();
@@ -186,10 +195,11 @@ int main()
                 currentSpriteLastX = currentSpriteLastX + 1;
                 */
                 // rita nya sprite
-                drawSprite(currentSpriteX, currentSpriteY, sprite);
+                drawSprite(currentSpriteX, currentSpriteY, sprite, timerColor);
                 // rita om border, queue TEMPORÄRT
-                //drawBorder(0);
-                drawQueue(sprite, 0);  //ksk ändras till att göra det efter varje spawn bara
+                // drawBorder(0);
+                clearQueue(0);
+                drawQueue(sprite, 0); // ksk ändras till att göra det efter varje spawn bara
 
                 // byt frame/ render nya frame
                 renderFrame();
@@ -201,9 +211,11 @@ int main()
                     asm volatile("nop");
                 }*/
             }
-            else {
-                clearSprite(currentSpriteLastX, currentSpriteY + tileFrameOffset, sprite);
+            else
+            {
+                clearSprite(currentSpriteLastX, currentSpriteLastY + tileFrameOffset, sprite);
                 currentSpriteLastX = currentSpriteX;
+                currentSpriteLastY = currentSpriteY;
                 currentSpriteX = blockX;
                 currentSpriteY = blockY;
                 coordsToSprite();
@@ -212,8 +224,9 @@ int main()
                 currentSpriteX = currentSpriteX + 1;
                 currentSpriteLastX = currentSpriteLastX + 1;
                 */
-                drawSprite(currentSpriteX, currentSpriteY + tileFrameOffset, sprite);
-                //drawBorder(240);
+                drawSprite(currentSpriteX, currentSpriteY + tileFrameOffset, sprite, timerColor);
+                // drawBorder(240);
+                clearQueue(1);
                 drawQueue(sprite, 1);
                 renderFrame();
                 currentFrame--;
@@ -221,23 +234,7 @@ int main()
                 for (int i = 0; i < 10000000; i++) {
                     asm volatile("nop");
                 }*/
-
             }
         }
     }
 }
-
-void coordsToSprite() {
-    for (int i = 0; i < 4; i++) {       
-        for (int j = 0; j < 4; j++) {
-            sprite[i][j] = 0;
-        }
-    }
-    for (int i = 0; i < 4; i++) {
-        int x = forms[blockType][blockRotation][i][0];
-        int y = forms[blockType][blockRotation][i][1];
-        sprite[x][y] = 1;
-    }
-}
-
-

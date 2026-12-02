@@ -2,12 +2,12 @@
 #define RULE_H
 
 extern int board[20][10];
-extern int blockType; 
+extern int blockType;
 extern int blockRotation;
 extern int blockX;
 extern int blockY;
-extern int tetrisOrder = 0;
-extern int point = 0;
+extern int tetrisOrder;
+extern int point;
 extern int forms[7][4][4][2];
 
 void fisherYates();
@@ -22,4 +22,4 @@ int gameOverCheck();
 void timeToMove();
 void clearLine(int y);
 
-#endif 
+#endif

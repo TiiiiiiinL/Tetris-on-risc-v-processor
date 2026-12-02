@@ -9,6 +9,7 @@ drawSprite(): a routine that draws a sprite to the screen at some location
 
 #include <stdint.h>
 #include <stdlib.h>
+#include "rule.h"
 
 // #include "altera_up_avalon_character_buffer.h"
 //  Documentation talks about this on page 17 but i need the header file somehow
@@ -32,6 +33,8 @@ const int colorDarkGrey = 36;
 
 volatile char *VGA = (volatile char *)0x08000000;
 volatile int *VGACTRl = (volatile int *)0x04000100;
+
+int sprite[4][4] = {{0, 1, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
 
 // change name?
 unsigned int y_ofs = 0;
@@ -118,7 +121,7 @@ void drawTileOnGame(int horizontalTile, int verticalTile, int tileColor)
     {
     case 0:
         // inner square
-        drawRect(x + 1, y + 1, tileSize - 2, tileSize - 2, 63);
+        drawRect(x + 1, y + 1, tileSize - 2, tileSize - 2, 0xf6);
         // highlight
         putPixel(x + 1, y + 1, 255);
         putPixel(x + 2, y + 2, 255);
@@ -133,7 +136,7 @@ void drawTileOnGame(int horizontalTile, int verticalTile, int tileColor)
         break;
     case 1:
         // inner square
-        drawRect(x + 1, y + 1, tileSize - 2, tileSize - 2, 2);
+        drawRect(x + 1, y + 1, tileSize - 2, tileSize - 2, 0xf4);
         // highligth
         putPixel(x + 1, y + 1, 255);
         putPixel(x + 2, y + 2, 255);
@@ -148,12 +151,12 @@ void drawTileOnGame(int horizontalTile, int verticalTile, int tileColor)
         break;
     case 2:
         // inner square
-        drawRect(x + 1, y + 1, tileSize - 2, tileSize - 2, 255);
+        drawRect(x + 1, y + 1, tileSize - 2, tileSize - 2, 0x9e);
         // inner edge
-        drawRect(x + 1, y + 1, tileSize - 2, 1, 2);
-        drawRect(x + 1, y + tileSize - 2, tileSize - 2, 1, 2);
-        drawRect(x + 1, y + 1, 1, tileSize - 2, 2);
-        drawRect(x + tileSize - 2, y + 1, 1, tileSize - 2, 2);
+        drawRect(x + 1, y + 1, tileSize - 2, 1, 0x72);
+        drawRect(x + 1, y + tileSize - 2, tileSize - 2, 1, 0x72);
+        drawRect(x + 1, y + 1, 1, tileSize - 2, 0x72);
+        drawRect(x + tileSize - 2, y + 1, 1, tileSize - 2, 0x72);
         // horizontal border
         drawRect(x, y, tileSize, 1, colorDarkGrey);
         drawRect(x, y + tileSize - 1, tileSize, 1, colorDarkGrey);
@@ -187,16 +190,16 @@ void drawPlacedArray(int Array[20][10])
     }
 }
 
-void drawSprite(int x0, int y0, int sprite[4][4])
+void drawSprite(int x0, int y0, int sprite[4][4], uint8_t color)
 {
-    // this does not check edgecollision yet
+
     for (int i = 0; i < 4; i++)
     {
         for (int j = 0; j < 4; j++)
         {
             if (sprite[i][j] > 0)
             {
-                drawTileOnGame(i + x0, j + y0, 1);
+                drawTileOnGame(i + x0, j + y0, color % 3);
             }
         }
     }
@@ -227,7 +230,12 @@ void drawQueue(int sprite[4][4], int yOffset)
     drawRect(horizontalPadding + borderLength + 52, screenHeigth / 2 - 20 + (yOffset * 240), 2, 44, colorWhite);
 
     // split funciton
-    drawSprite(12, 8 + (yOffset * 30), sprite);
+    drawSprite(12, 8 + (yOffset * 30), sprite, 0xe9);
+}
+
+void clearQueue(int yOffset)
+{
+    drawRect(horizontalPadding + borderLength + 12, (screenHeigth / 2) - 18 + (yOffset * 240), 40, 40, 0);
 }
 
 void drawHold()
@@ -249,30 +257,28 @@ void renderFrame()
         y_ofs = 0;
     }
 }
-/*
-void coordsToArray(int blockType, int rotation, int forms[7][4][4], int newSprite[4][4])
+
+void coordsToSprite()
 {
-    for (int i = 0; i < 3; i++)
+    for (int i = 0; i < 4; i++)
     {
-        int currentCoords[4] = forms[blockType][rotation][i];
-        newSprite[currentCoords[0]][currentCoords[1]] = 1;
+        for (int j = 0; j < 4; j++)
+        {
+            sprite[i][j] = 0;
+        }
+    }
+    for (int i = 0; i < 4; i++)
+    {
+        int x = forms[blockType][blockRotation][i][0];
+        int y = forms[blockType][blockRotation][i][1];
+        sprite[x][y] = 1;
     }
 }
-*/
-//börja på 20 80
 
 int jonasX = 20;
 int jonasY = 80;
-void picJonas () {
+void picJonas()
+{
     putPixel(jonasX + 8, jonasY, 2);
     drawRect(jonasX + 8, jonasY, 10, 10, 2);
-
 }
-
-
-
-
-
-
-
-
