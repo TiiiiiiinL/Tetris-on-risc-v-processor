@@ -181,11 +181,12 @@ void clearTileOnGame(int horizontalTile, int verticalTile)
 // fix color
 void drawPlacedArray()
 {
-    for (int i = 0; i < 20; i++)
+    for (int i = 0; i < 10; i++)
     {
-        for (int j = 0; j < 10; j++)
+        for (int j = 0; j < 20; j++)
         {
-            if (board[i][j] == 1) {
+            if (board[i][j] == 1)
+            {
                 drawTileOnGame(i, j, 1);
             }
         }
