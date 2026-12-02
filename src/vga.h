@@ -11,6 +11,7 @@ void drawBorder(int yOffset);
 void drawTileOnGame(int horizontalTile, int verticaltile, int tileColor);
 void drawQueue(int sprite[4][4], int yOffset);
 void drawSprite(int x0, int y0, int sprite[4][4]);
+void drawScore(int x0, int y0, int sprite[24][8], int yOffset);
 void clearSprite(int x0, int y0, int sprite[4][4]);
 void renderFrame(void);
 

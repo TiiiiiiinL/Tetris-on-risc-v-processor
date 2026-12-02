@@ -118,7 +118,7 @@ void drawTileOnGame(int horizontalTile, int verticalTile, int tileColor)
     {
     case 0:
         // inner square
-        drawRect(x + 1, y + 1, tileSize - 2, tileSize - 2, 63);
+        drawRect(x + 1, y + 1, tileSize - 2, tileSize - 2, 0xf4);
         // highlight
         putPixel(x + 1, y + 1, 255);
         putPixel(x + 2, y + 2, 255);
@@ -133,7 +133,7 @@ void drawTileOnGame(int horizontalTile, int verticalTile, int tileColor)
         break;
     case 1:
         // inner square
-        drawRect(x + 1, y + 1, tileSize - 2, tileSize - 2, 2);
+        drawRect(x + 1, y + 1, tileSize - 2, tileSize - 2, 0xf6);
         // highligth
         putPixel(x + 1, y + 1, 255);
         putPixel(x + 2, y + 2, 255);
@@ -148,12 +148,12 @@ void drawTileOnGame(int horizontalTile, int verticalTile, int tileColor)
         break;
     case 2:
         // inner square
-        drawRect(x + 1, y + 1, tileSize - 2, tileSize - 2, 255);
+        drawRect(x + 1, y + 1, tileSize - 2, tileSize - 2, 0b10011110);
         // inner edge
-        drawRect(x + 1, y + 1, tileSize - 2, 1, 2);
-        drawRect(x + 1, y + tileSize - 2, tileSize - 2, 1, 2);
-        drawRect(x + 1, y + 1, 1, tileSize - 2, 2);
-        drawRect(x + tileSize - 2, y + 1, 1, tileSize - 2, 2);
+        drawRect(x + 1, y + 1, tileSize - 2, 1, 0b01110010);
+        drawRect(x + 1, y + tileSize - 2, tileSize - 2, 1, 0b01110010);
+        drawRect(x + 1, y + 1, 1, tileSize - 2, 0b01110010);
+        drawRect(x + tileSize - 2, y + 1, 1, tileSize - 2, 0b01110010);
         // horizontal border
         drawRect(x, y, tileSize, 1, colorDarkGrey);
         drawRect(x, y + tileSize - 1, tileSize, 1, colorDarkGrey);
@@ -197,6 +197,21 @@ void drawSprite(int x0, int y0, int sprite[4][4])
             if (sprite[i][j] > 0)
             {
                 drawTileOnGame(i + x0, j + y0, 1);
+            }
+        }
+    }
+}
+
+void drawScore(int x0, int y0, int sprite[24][8], int yOffset)
+{
+    // this does not check edgecollision yet
+    for (int i = 0; i < 24; i++)
+    {
+        for (int j = 0; j < 8; j++)
+        {
+            if (sprite[i][j] > 0)
+            {
+                putPixel(i + x0, j + y0 + (240 * yOffset), 255);
             }
         }
     }
@@ -249,6 +264,11 @@ void renderFrame()
         y_ofs = 0;
     }
 }
+
+void drawScoreValue()
+{
+}
+
 /*
 void coordsToArray(int blockType, int rotation, int forms[7][4][4], int newSprite[4][4])
 {

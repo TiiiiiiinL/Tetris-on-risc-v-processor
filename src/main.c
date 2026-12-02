@@ -24,6 +24,61 @@ volatile int *switches = (volatile int *)0x04000010;
 volatile int *switchInterruptmask = (volatile int *)0x04000018;
 volatile int *switchEdgecapture = (volatile int *)0x0400001c;
 
+int currentSpriteX = 0;
+int currentSpriteLastX = -1;
+
+int score[24][8] = {
+
+    {0, 1, 1, 0, 0, 1, 1, 0},
+
+    {1, 0, 0, 1, 0, 0, 0, 1},
+
+    {1, 0, 0, 0, 1, 0, 0, 1},
+
+    {0, 1, 1, 0, 0, 1, 1, 0},
+
+    {0, 0, 0, 0, 0, 0, 0, 0},
+
+    {0, 1, 1, 1, 1, 1, 1, 0},
+
+    {1, 0, 0, 0, 0, 0, 0, 1},
+
+    {1, 0, 0, 0, 0, 0, 0, 1},
+
+    {1, 0, 0, 0, 0, 0, 0, 1},
+
+    {0, 0, 0, 0, 0, 0, 0, 0},
+
+    {0, 1, 1, 1, 1, 1, 1, 0},
+
+    {1, 0, 0, 0, 0, 0, 0, 1},
+
+    {1, 0, 0, 0, 0, 0, 0, 1},
+
+    {0, 1, 1, 1, 1, 1, 1, 0},
+
+    {0, 0, 0, 0, 0, 0, 0, 0},
+
+    {0, 1, 1, 1, 1, 1, 1, 1},
+
+    {1, 0, 0, 0, 1, 0, 0, 0},
+
+    {1, 0, 0, 0, 1, 1, 0, 0},
+
+    {0, 1, 1, 1, 0, 0, 1, 1},
+
+    {0, 0, 0, 0, 0, 0, 0, 0},
+
+    {0, 1, 1, 1, 1, 1, 1, 0},
+
+    {1, 0, 0, 1, 0, 0, 0, 1},
+
+    {1, 0, 0, 1, 0, 0, 0, 1},
+
+    {1, 0, 0, 1, 0, 0, 0, 1}
+
+};
+
 // cause 16 and 18 from lab 3
 // zixuan
 /* Below is the function that will be called when an interrupt is triggered. */
@@ -39,7 +94,7 @@ void handle_interrupt(unsigned cause)
         timeToMove();
     }
 
-    if (cause == 17) //behöver rising edge
+    if (cause == 17) // behöver rising edge
     {
         int state = 0b1111111111 & *switchEdgecapture;
         *switchEdgecapture = state;
@@ -48,15 +103,15 @@ void handle_interrupt(unsigned cause)
 
         switch (state)
         {
-        case 1://right
+        case 1: // right
             print("1");
             moveRight();
             break;
-        case 2: //left
+        case 2: // left
             print("2");
             moveLeft();
             break;
-        case 4: //rotate
+        case 4: // rotate
             print("3");
             rotation();
             break;
@@ -70,11 +125,12 @@ void handle_interrupt(unsigned cause)
         // reset bit
     }
 
-    if (cause == 18) //hard drop, se till att den bara ska va rising egde
+    if (cause == 18) // hard drop, se till att den bara ska va rising egde
     {
         *edgecapture = *edgecapture & 0b1;
         print("button");
-        hardDrop();
+        currentSpriteLastX--;
+        currentSpriteX--;
         // button
     }
 }
@@ -88,7 +144,7 @@ void init()
     *control = 0b111;
 
     *interruptmask = 0b1;
-    *switchInterruptmask = 0b1111111111;
+    *switchInterruptmask = 0b111;
     enable_interrupt();
 }
 
@@ -109,8 +165,6 @@ int main()
     int tileFrameOffset = 30;
 
     // x axis of sprite
-    int currentSpriteX = 0;
-    int currentSpriteLastX = -1;
 
     // y axis of sprite
     int currentSpriteY = 0;
@@ -123,7 +177,8 @@ int main()
 
     // clear screen
     clearBuffer();
-
+    drawScore(1, 1, score, 0);
+    drawScore(1, 1, score, 1);
     // draw border on first frame
     drawBorder(0);
     // draw queue on first frame with sprite in it
