@@ -129,8 +129,8 @@ int main()
     // current drawing frame
     int currentFrame = 0;
 
-    int lastSprite0[4][4] = {0};   
-    int lastSprite1[4][4] = {0};
+    int lastSprite0[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};   
+    int lastSprite1[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
     // a random sprite which is a t piece in this case, used to test drawing
 
     // star spel, fisheryates, spawn, (actions som triggrar annat i rule ),  lock, clearLine, gameOverCheck, spawn, repeat
