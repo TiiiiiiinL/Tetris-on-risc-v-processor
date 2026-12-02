@@ -34,7 +34,7 @@ const int colorDarkGrey = 36;
 volatile char *VGA = (volatile char *)0x08000000;
 volatile int *VGACTRl = (volatile int *)0x04000100;
 
-int sprite[4][4] = {{0, 1, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
+int sprite[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
 
 // change name?
 unsigned int y_ofs = 0;
@@ -185,7 +185,8 @@ void drawPlacedArray(int board[20][10])
     {
         for (int j = 0; j < 10; j++)
         {
-            if (board[i][j] == 1) {
+            if (board[i][j] == 1)
+            {
                 drawTileOnGame(i, j, 255);
             }
         }
