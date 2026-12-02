@@ -73,6 +73,10 @@ void handle_interrupt(unsigned cause)
             frameNeedsToChange = 1;
         } // rotate
 
+        for (volatile int i = 0; i < 100000; i++) {
+            asm volatile("nop");
+        }
+
         // is the switch rising or falling edge?? or both?
         *switchEdgecapture = state;
         // reset bit
