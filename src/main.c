@@ -129,7 +129,7 @@ int main()
     // current drawing frame
     int currentFrame = 0;
 
-    int lastSprite0[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};   
+    int lastSprite0[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
     int lastSprite1[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
     // a random sprite which is a t piece in this case, used to test drawing
 
@@ -185,18 +185,20 @@ int main()
             // kolla vilken frame att rita på.
             if (currentFrame == 0)
             {
-                
+
                 // ta bort gammal sprite
                 clearSprite(currentSpriteLastX, currentSpriteLastY, lastSprite0);
-                
+
                 // upddatera sprite postition
                 currentSpriteLastX = currentSpriteX;
                 currentSpriteLastY = currentSpriteY;
                 currentSpriteX = blockX;
                 currentSpriteY = blockY;
                 coordsToSprite();
-                for (int i = 0; i < 4; i++) {
-                    for (int j = 0; j < 4; j++) {
+                for (int i = 0; i < 4; i++)
+                {
+                    for (int j = 0; j < 4; j++)
+                    {
                         lastSprite0[i][j] = sprite[i][j];
                     }
                 }
@@ -224,16 +226,18 @@ int main()
             }
             else
             {
-                
+
                 clearSprite(currentSpriteLastX, currentSpriteLastY + tileFrameOffset, lastSprite1);
-                
+
                 currentSpriteLastX = currentSpriteX;
                 currentSpriteLastY = currentSpriteY;
                 currentSpriteX = blockX;
                 currentSpriteY = blockY;
                 coordsToSprite();
-                for (int i = 0; i < 4; i++) {
-                    for (int j = 0; j < 4; j++) {
+                for (int i = 0; i < 4; i++)
+                {
+                    for (int j = 0; j < 4; j++)
+                    {
                         lastSprite1[i][j] = sprite[i][j];
                     }
                 }
@@ -254,8 +258,10 @@ int main()
                     asm volatile("nop");
                 }*/
             }
-            if (gameOverCheck == 1) {
-                while(1) {
+            if (gameOverCheck == 0)
+            {
+                while (1)
+                {
                     print("GAMEOVER");
                 }
             }

@@ -25,6 +25,7 @@ int blockX;
 int blockY;
 int tetrisOrder = 0;
 int point = 0;
+int gameCheck = 1;
 
 int forms[7][4][4][2] = { // blockType, blockrotation(moturs), blocktile, block coordinate
                          {// 0, O
@@ -279,22 +280,21 @@ void timeToMove()
     {
         blockY++;
     }
-    else {
+    else
+    {
         lock();
     } // kolla om den behöver låsas
 }
 
 int gameOverCheck()
 { // en restart funktion
-    int gameCheck = 1;
 
-    
     if (board[0][4] != 0 && board[0][5] != 0)
     {                  // skulle vara bättre om det gick typ try(spawn)??
         gameCheck = 0; // gameOver
         point = 0;
     }
-    
+
     return gameCheck;
 }
 
