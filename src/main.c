@@ -49,26 +49,24 @@ void handle_interrupt(unsigned cause)
     if (cause == 17) // behöver rising edge
     {
         int state = 0b1111111111 & *switchEdgecapture;
-
-        *switchEdgecapture = state;
-
         // state blir alla switches oavsett just nu
 
-        if (state & 0b001)
+
+        if ((state & 0b1)&&(*switches & 0b1))
         {
             print("1");
             moveRight();
             frameNeedsToChange = 1;
         } // right
 
-        if (state & 0b010)
+        if ((state & 0b10)&&(*switches & 0b10))
         {
             print("2");
             moveLeft();
             frameNeedsToChange = 1;
         } // left
 
-        if (state & 0b100)
+        if ((state & 0b100)&&(*switches & 0b100))
         {
             print("3");
             rotation();
@@ -76,7 +74,7 @@ void handle_interrupt(unsigned cause)
         } // rotate
 
         // is the switch rising or falling edge?? or both?
-
+        *switchEdgecapture = state;
         // reset bit
     }
 
@@ -174,10 +172,18 @@ int main()
     // draw queue on first frame with sprite in it
     drawQueue(sprite, 0);
     frameNeedsToChange = 1;
-
+    int whileLoop = 1;
     // hela tiden
-    while (1)
+    while (whileLoop)
     {
+        if (gameOverCheck() == 0){
+            while (1)
+            {
+                print("GAMEOVER");
+                whileLoop = 0;
+            }
+        }
+
         if (frameNeedsToChange == 1)
         {
             frameNeedsToChange = 0;
@@ -215,7 +221,7 @@ int main()
 
                 // byt frame/ render nya frame
                 renderFrame();
-                drawPlacedArray();
+                drawPlacedArray(0);
                 // uppdatera frame variable till andra
                 currentFrame++;
                 /*
@@ -250,20 +256,13 @@ int main()
                 clearQueue(1);
                 drawQueue(sprite, 1);
                 renderFrame();
-                drawPlacedArray();
+                drawPlacedArray(1);
 
                 currentFrame--;
                 /*
                 for (int i = 0; i < 10000000; i++) {
                     asm volatile("nop");
                 }*/
-            }
-            if (gameOverCheck() == 0)
-            {
-                while (1)
-                {
-                    print("GAMEOVER");
-                }
             }
         }
     }
