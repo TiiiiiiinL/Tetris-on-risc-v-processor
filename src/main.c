@@ -258,7 +258,7 @@ int main()
                     asm volatile("nop");
                 }*/
             }
-            if (gameOverCheck == 0)
+            if (gameOverCheck() == 0)
             {
                 while (1)
                 {
