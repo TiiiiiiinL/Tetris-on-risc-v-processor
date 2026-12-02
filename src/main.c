@@ -213,6 +213,7 @@ int main()
 
                 // byt frame/ render nya frame
                 renderFrame();
+                drawPlacedArray();
                 // uppdatera frame variable till andra
                 currentFrame++;
                 /*
@@ -245,11 +246,18 @@ int main()
                 clearQueue(1);
                 drawQueue(sprite, 1);
                 renderFrame();
+                drawPlacedArray();
+
                 currentFrame--;
                 /*
                 for (int i = 0; i < 10000000; i++) {
                     asm volatile("nop");
                 }*/
+            }
+            if (gameOverCheck == 1) {
+                while(1) {
+                    print("GAMEOVER");
+                }
             }
         }
     }
