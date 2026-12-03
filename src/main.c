@@ -4,6 +4,7 @@ extern void enable_interrupt();
 #include "rule.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include "scoreSprites.h"
 
 // star spel, fisheryates, spawn, (actions som triggrar annat i rule ),  lock, clearLine, gameOverCheck, spawn, repeat
 
@@ -26,58 +27,6 @@ volatile int *switchEdgecapture = (volatile int *)0x0400001c;
 
 int currentSpriteX = 0;
 int currentSpriteLastX = -1;
-
-int score[24][8] = {
-
-    {0, 1, 1, 0, 0, 1, 1, 0},
-
-    {1, 0, 0, 1, 0, 0, 0, 1},
-
-    {1, 0, 0, 0, 1, 0, 0, 1},
-
-    {0, 1, 1, 0, 0, 1, 1, 0},
-
-    {0, 0, 0, 0, 0, 0, 0, 0},
-
-    {0, 1, 1, 1, 1, 1, 1, 0},
-
-    {1, 0, 0, 0, 0, 0, 0, 1},
-
-    {1, 0, 0, 0, 0, 0, 0, 1},
-
-    {1, 0, 0, 0, 0, 0, 0, 1},
-
-    {0, 0, 0, 0, 0, 0, 0, 0},
-
-    {0, 1, 1, 1, 1, 1, 1, 0},
-
-    {1, 0, 0, 0, 0, 0, 0, 1},
-
-    {1, 0, 0, 0, 0, 0, 0, 1},
-
-    {0, 1, 1, 1, 1, 1, 1, 0},
-
-    {0, 0, 0, 0, 0, 0, 0, 0},
-
-    {0, 1, 1, 1, 1, 1, 1, 1},
-
-    {1, 0, 0, 0, 1, 0, 0, 0},
-
-    {1, 0, 0, 0, 1, 1, 0, 0},
-
-    {0, 1, 1, 1, 0, 0, 1, 1},
-
-    {0, 0, 0, 0, 0, 0, 0, 0},
-
-    {0, 1, 1, 1, 1, 1, 1, 0},
-
-    {1, 0, 0, 1, 0, 0, 0, 1},
-
-    {1, 0, 0, 1, 0, 0, 0, 1},
-
-    {1, 0, 0, 1, 0, 0, 0, 1}
-
-};
 
 // cause 16 and 18 from lab 3
 // zixuan
@@ -177,8 +126,18 @@ int main()
 
     // clear screen
     clearBuffer();
-    drawScore(1, 1, score, 0);
-    drawScore(1, 1, score, 1);
+    drawScoreText(1, 1, score, 0);
+    drawScoreText(1, 1, score, 1);
+    drawScoreValue(0, 0);
+    drawScoreValue(1, 1);
+    drawScoreValue(2, 2);
+    drawScoreValue(3, 3);
+    drawScoreValue(4, 4);
+    drawScoreValue(5, 5);
+    drawScoreValue(6, 6);
+    drawScoreValue(7, 7);
+    drawScoreValue(8, 8);
+    drawScoreValue(9, 9);
     // draw border on first frame
     drawBorder(0);
     // draw queue on first frame with sprite in it

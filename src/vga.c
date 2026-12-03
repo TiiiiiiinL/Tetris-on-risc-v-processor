@@ -9,6 +9,7 @@ drawSprite(): a routine that draws a sprite to the screen at some location
 
 #include <stdint.h>
 #include <stdlib.h>
+#include "scoreSprites.h"
 
 // #include "altera_up_avalon_character_buffer.h"
 //  Documentation talks about this on page 17 but i need the header file somehow
@@ -202,7 +203,7 @@ void drawSprite(int x0, int y0, int sprite[4][4])
     }
 }
 
-void drawScore(int x0, int y0, int sprite[24][8], int yOffset)
+void drawScoreText(int x0, int y0, int sprite[24][8], int yOffset)
 {
     // this does not check edgecollision yet
     for (int i = 0; i < 24; i++)
@@ -214,6 +215,146 @@ void drawScore(int x0, int y0, int sprite[24][8], int yOffset)
                 putPixel(i + x0, j + y0 + (240 * yOffset), 255);
             }
         }
+    }
+}
+
+// this should be refactored but i need to finish for now
+void drawScoreValue(int point, int xOffset)
+{
+    switch (point)
+    {
+    case 0:
+        for (int i = 0; i < 4; i++)
+        {
+            for (int j = 0; j < 8; j++)
+            {
+                if (zero[i][j] > 0)
+                {
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 0), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 1), 255);
+                }
+            }
+        }
+        break;
+    case 1:
+        for (int i = 0; i < 4; i++)
+        {
+            for (int j = 0; j < 8; j++)
+            {
+                if (one[i][j] > 0)
+                {
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 0), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 1), 255);
+                }
+            }
+        }
+        break;
+    case 2:
+        for (int i = 0; i < 4; i++)
+        {
+            for (int j = 0; j < 8; j++)
+            {
+                if (two[i][j] > 0)
+                {
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 0), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 1), 255);
+                }
+            }
+        }
+        break;
+    case 3:
+        for (int i = 0; i < 4; i++)
+        {
+            for (int j = 0; j < 8; j++)
+            {
+                if (three[i][j] > 0)
+                {
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 0), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 1), 255);
+                }
+            }
+        }
+        break;
+    case 4:
+        for (int i = 0; i < 4; i++)
+        {
+            for (int j = 0; j < 8; j++)
+            {
+                if (four[i][j] > 0)
+                {
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 0), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 1), 255);
+                }
+            }
+        }
+        break;
+    case 5:
+        for (int i = 0; i < 4; i++)
+        {
+            for (int j = 0; j < 8; j++)
+            {
+                if (five[i][j] > 0)
+                {
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 0), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 1), 255);
+                }
+            }
+        }
+        break;
+    case 6:
+        for (int i = 0; i < 4; i++)
+        {
+            for (int j = 0; j < 8; j++)
+            {
+                if (six[i][j] > 0)
+                {
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 0), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 1), 255);
+                }
+            }
+        }
+        break;
+    case 7:
+        for (int i = 0; i < 4; i++)
+        {
+            for (int j = 0; j < 8; j++)
+            {
+                if (seven[i][j] > 0)
+                {
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 0), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 1), 255);
+                }
+            }
+        }
+        break;
+    case 8:
+        for (int i = 0; i < 4; i++)
+        {
+            for (int j = 0; j < 8; j++)
+            {
+                if (eigth[i][j] > 0)
+                {
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 0), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 1), 255);
+                }
+            }
+        }
+        break;
+    case 9:
+        for (int i = 0; i < 4; i++)
+        {
+            for (int j = 0; j < 8; j++)
+            {
+                if (nine[i][j] > 0)
+                {
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 0), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 1), 255);
+                }
+            }
+        }
+        break;
+    default:
+        break;
     }
 }
 
@@ -264,18 +405,3 @@ void renderFrame()
         y_ofs = 0;
     }
 }
-
-void drawScoreValue()
-{
-}
-
-/*
-void coordsToArray(int blockType, int rotation, int forms[7][4][4], int newSprite[4][4])
-{
-    for (int i = 0; i < 3; i++)
-    {
-        int currentCoords[4] = forms[blockType][rotation][i];
-        newSprite[currentCoords[0]][currentCoords[1]] = 1;
-    }
-}
-*/
