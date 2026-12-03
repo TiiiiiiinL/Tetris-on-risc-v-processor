@@ -28,6 +28,7 @@ volatile int frameNeedsToChange = 0;
 int timerColor = 0;
 int blockSwitchInterrupt = 0;
 int buttonPressed = 0;
+int startGame = 0;
 
 // cause 16 and 18 from lab 3
 // zixuan
@@ -86,6 +87,11 @@ void handle_interrupt(unsigned cause)
     if (cause == 18) // hard drop, se till att den bara ska va rising egde
     {
         *edgecapture = *edgecapture & 0b1;
+        if (startGame == 0)
+        {
+            return;
+        }
+
         if (buttonPressed == 1)
         {
             buttonPressed = 0;
@@ -100,6 +106,14 @@ void handle_interrupt(unsigned cause)
         frameNeedsToChange = 1;
         // button
     }
+}
+
+int getBtn(void)
+{
+    int state = *button;
+    state = state & 0b1;
+    *edgecapture = 0b1;
+    return state;
 }
 
 void init() // behöver resättas ig maybe
@@ -154,25 +168,14 @@ int main()
     drawBorder(0);
     drawBorder(240);
 
-    /*
-    // draw TEMPORARY random filled in tiles on frame 1
-    for (int i = 0; i < 10; i++)
+    // func wait for start
+    while (startGame == 0)
     {
-        for (int j = 5; j < 20; j++)
+        if (getBtn() == 1)
         {
-            drawTileOnGame(i, j, i % 3);
+            startGame = 1;
         }
     }
-
-    // draw TEMPORARY filled in tiles on frame two
-    for (int i = 0; i < 10; i++)
-    {
-        for (int j = 5; j < 20; j++)
-        {
-            drawTileOnGame(i, j + tileFrameOffset, i % 3);
-        }
-    }
-    */
 
     fisherYates();
     spawn();
