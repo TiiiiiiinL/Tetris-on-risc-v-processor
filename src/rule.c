@@ -164,8 +164,12 @@ void lock()
         clearLine(bottomLineNr - 1);
         clearLine(bottomLineNr); // uppifrån ner så kan man undvika problem som att 2rad full efter varandra men faller ner och d blir vårt att kontrollera
         bottomLineNr = 0;
-        gameOverCheck();
         spawn();
+        if (canPlace(blockType, blockRotation, blockX + 1, blockY) == 0)
+        {
+            gameCheck = 0;
+            point = 0;
+        }
     }
 }
 
@@ -274,6 +278,17 @@ void clearLine(int y)
     }
 }
 
+void clearBoardArray()
+{
+    for (int i = 20; i > 0; i--)
+    {
+        for (int j = 0; j < 10; j++)
+        {
+            board[i][j] = 0;
+        }
+    }
+}
+
 void timeToMove()
 {
     if (canPlace(blockType, blockRotation, blockX, blockY + 1) == 1)
@@ -288,13 +303,6 @@ void timeToMove()
 
 int gameOverCheck()
 { // en restart funktion
-
-    if (board[0][4] != 0 && board[0][5] != 0)
-    {                  // skulle vara bättre om det gick typ try(spawn)??
-        gameCheck = 0; // gameOver
-        point = 0;
-    }
-
     return gameCheck;
 }
 

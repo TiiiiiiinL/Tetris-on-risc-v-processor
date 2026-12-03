@@ -89,6 +89,8 @@ void handle_interrupt(unsigned cause)
         *edgecapture = *edgecapture & 0b1;
         if (startGame == 0)
         {
+            buttonPressed = 1;
+            startGame = 1;
             return;
         }
 
@@ -106,14 +108,6 @@ void handle_interrupt(unsigned cause)
         frameNeedsToChange = 1;
         // button
     }
-}
-
-int getBtn(void)
-{
-    int state = *button;
-    state = state & 0b1;
-    *edgecapture = 0b1;
-    return state;
 }
 
 void init() // behöver resättas ig maybe
@@ -137,7 +131,7 @@ void init() // behöver resättas ig maybe
 
 int main()
 {
-    // start interuppt
+    // start interuppts
     init();
     // setup drawing variables
 
@@ -157,33 +151,36 @@ int main()
 
     int lastSprite0[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
     int lastSprite1[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
-    // a random sprite which is a t piece in this case, used to test drawing
 
     // star spel, fisheryates, spawn, (actions som triggrar annat i rule ),  lock, clearLine, gameOverCheck, spawn, repeat
 
-    // clear screen
+    // clear both frames
     clearBuffer();
 
-    // draw border on first frame
+    // draw border on both frames
     drawBorder(0);
     drawBorder(240);
 
-    // func wait for start
+    // func wait for start button
     while (startGame == 0)
     {
-        if (getBtn() == 1)
+        for (volatile int i = 0; i < 10; i++)
         {
-            startGame = 1;
+            asm volatile("nop");
         }
     }
 
+    // randomize bag
     fisherYates();
+    // put a block into sprite arrays
     spawn();
+    // take the block positions to sprite arrays
     currentSpriteX = blockX;
     currentSpriteY = blockY;
     currentSpriteLastX = currentSpriteX;
     currentSpriteLastY = currentSpriteY;
 
+    // convert block coordinates to a 2d sprite array for drawing
     coordsToSprite();
 
     // draw queue on first frame with sprite in it
@@ -193,15 +190,6 @@ int main()
     // hela tiden
     while (whileLoop)
     {
-        if (gameOverCheck() == 0)
-        {
-            while (1)
-            {
-                print("GAMEOVER");
-                whileLoop = 0;
-            }
-        }
-
         if (frameNeedsToChange == 1)
         {
             frameNeedsToChange = 0;
@@ -281,6 +269,26 @@ int main()
                 for (int i = 0; i < 10000000; i++) {
                     asm volatile("nop");
                 }*/
+            }
+            
+            if (gameOverCheck() == 0)
+            {
+                startGame = 0;
+
+                // add print gameover and score
+
+                while (startGame == 0)
+                {
+                    for (volatile int i = 0; i < 10; i++)
+                    {
+                        asm volatile("nop");
+                    }
+                }
+                clearPlacedArray(0);
+                clearPlacedArray(1);
+                // confusing naming but above is drawings
+                //  below is the logic array
+                clearBoardArray();
             }
         }
     }

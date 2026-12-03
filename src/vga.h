@@ -12,6 +12,7 @@ void drawRect(int x0, int y0, int width, int heigth, int color);
 void drawBorder(int yOffset);
 void drawTileOnGame(int horizontalTile, int verticaltile, int tileColor);
 void drawPlacedArray(int yOffset);
+void clearPlacedArray(int yOffset);
 void drawQueue(int sprite[4][4], int yOffset);
 void clearQueue(int yOffset);
 void drawSprite(int x0, int y0, int sprite[4][4], int color);

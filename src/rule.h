@@ -21,5 +21,6 @@ void rotation();
 int gameOverCheck();
 void timeToMove();
 void clearLine(int y);
+void clearBoardArray(void);
 
 #endif

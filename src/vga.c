@@ -187,8 +187,19 @@ void drawPlacedArray(int yOffset)
         {
             if (board[i][j] == 1)
             {
-                drawTileOnGame(j, i+(30*yOffset), 1);
+                drawTileOnGame(j, i + (30 * yOffset), 1);
             }
+        }
+    }
+}
+
+void clearPlacedArray(int yOffset)
+{
+    for (int i = 0; i < 20; i++)
+    {
+        for (int j = 0; j < 10; j++)
+        {
+            clearTileOnGame(j, i + (30 * yOffset));
         }
     }
 }
