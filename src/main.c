@@ -27,6 +27,7 @@ volatile int frameNeedsToChange = 0;
 
 int timerColor = 0;
 int blockSwitchInterrupt = 0;
+int buttonPressed = 0;
 
 // cause 16 and 18 from lab 3
 // zixuan
@@ -51,29 +52,29 @@ void handle_interrupt(unsigned cause)
         int state = 0b1111111111 & *switchEdgecapture;
         // state blir alla switches oavsett just nu
 
-
-        if ((state & 0b1)&&(*switches & 0b1))
+        if ((state & 0b1) && (*switches & 0b1))
         {
             print("1");
             moveRight();
             frameNeedsToChange = 1;
         } // right
 
-        if ((state & 0b10)&&(*switches & 0b10))
+        if ((state & 0b10) && (*switches & 0b10))
         {
             print("2");
             moveLeft();
             frameNeedsToChange = 1;
         } // left
 
-        if ((state & 0b100)&&(*switches & 0b100))
+        if ((state & 0b100) && (*switches & 0b100))
         {
             print("3");
             rotation();
             frameNeedsToChange = 1;
         } // rotate
 
-        for (volatile int i = 0; i < 100000; i++) {
+        for (volatile int i = 0; i < 100000; i++)
+        {
             asm volatile("nop");
         }
 
@@ -85,6 +86,15 @@ void handle_interrupt(unsigned cause)
     if (cause == 18) // hard drop, se till att den bara ska va rising egde
     {
         *edgecapture = *edgecapture & 0b1;
+        if (buttonPressed == 1)
+        {
+            buttonPressed = 0;
+            return;
+        }
+        else if (buttonPressed == 0)
+        {
+            buttonPressed = 1;
+        }
         print("button");
         hardDrop();
         frameNeedsToChange = 1;
@@ -180,7 +190,8 @@ int main()
     // hela tiden
     while (whileLoop)
     {
-        if (gameOverCheck() == 0){
+        if (gameOverCheck() == 0)
+        {
             while (1)
             {
                 print("GAMEOVER");
