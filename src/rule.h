@@ -10,6 +10,7 @@ extern int tetrisOrder;
 extern int point;
 extern int forms[7][4][4][2];
 extern int tetrisShapes[7];
+extern int gameCheck;
 
 void fisherYates();
 void spawn();
@@ -22,5 +23,6 @@ void rotation();
 int gameOverCheck();
 void timeToMove();
 void clearLine(int y);
+void clearBoardArray(void);
 
 #endif

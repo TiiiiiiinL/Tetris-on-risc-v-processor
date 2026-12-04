@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include "vga.h"
 #include "rule.h"
 /*
 TODO:
@@ -163,8 +164,12 @@ void lock()
         clearLine(bottomLineNr - 1);
         clearLine(bottomLineNr); // uppifrån ner så kan man undvika problem som att 2rad full efter varandra men faller ner och d blir vårt att kontrollera
         bottomLineNr = 0;
-        gameOverCheck();
         spawn();
+        if (canPlace(blockType, blockRotation, blockX + 1, blockY) == 0)
+        {
+            gameCheck = 0;
+            point = 0;
+        }
     }
 }
 
@@ -250,6 +255,11 @@ void clearLine(int y)
 
     int fullLine = 1;
 
+    if (y < 0 || y >= 20)
+    {
+        return;
+    }
+
     for (int x = 0; x < 10; x++)
     {
         if (board[y][x] == 0)
@@ -271,9 +281,46 @@ void clearLine(int y)
         {
             board[0][k] = 0;
         }
-        point = point + 100;
-        // clearLine(y);
-        // clearLine(y+1);
+        point = point + 1;
+
+        int onesPlace = point % 10;
+        int tensPlace = (point / 10) % 10;
+        int hundredsPlace = (point / 100) % 10;
+        if (point > 99)
+        {
+            drawScoreValue(hundredsPlace, 0, 0);
+            drawScoreValue(tensPlace, 1, 0);
+            drawScoreValue(onesPlace, 2, 0);
+            drawScoreValue(hundredsPlace, 0, 240);
+            drawScoreValue(tensPlace, 1, 240);
+            drawScoreValue(onesPlace, 2, 240);
+        }
+        else if (point > 9)
+        {
+
+            drawScoreValue(tensPlace, 0, 0);
+            drawScoreValue(onesPlace, 1, 0);
+            drawScoreValue(tensPlace, 0, 240);
+            drawScoreValue(onesPlace, 1, 240);
+        }
+        else
+        {
+            drawScoreValue(onesPlace, 0, 0);
+            drawScoreValue(onesPlace, 0, 240);
+        }
+
+        clearLine(y);
+    }
+}
+
+void clearBoardArray()
+{
+    for (int i = 19; i >= 0; i--)
+    {
+        for (int j = 0; j < 10; j++)
+        {
+            board[i][j] = 0;
+        }
     }
 }
 
@@ -291,13 +338,6 @@ void timeToMove()
 
 int gameOverCheck()
 { // en restart funktion
-
-    if (board[0][4] != 0 && board[0][5] != 0)
-    {                  // skulle vara bättre om det gick typ try(spawn)??
-        gameCheck = 0; // gameOver
-        point = 0;
-    }
-
     return gameCheck;
 }
 
