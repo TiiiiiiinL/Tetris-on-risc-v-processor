@@ -63,8 +63,10 @@ void handle_interrupt(unsigned cause)
         timerColor = (timerColor + 1) % 3;
 
         // anropa en funktion som gör att blockY + 1
-        timeToMove();
-        frameNeedsToChange = 1;
+        if (startGame != 0) {
+            timeToMove();
+            frameNeedsToChange = 1;
+        }
     }
 
     if (cause == 17) // behöver rising edge
@@ -161,6 +163,7 @@ void init() // behöver resättas ig maybe
 
     *interruptmask = 0b1;
     *switchInterruptmask = 0b111;
+    *edgecapture = 0xFFFFFFFF;
     enable_interrupt();
 }
 
@@ -206,6 +209,9 @@ void startup()
 
 int main()
 {
+    print("main\n");
+    if (startGame != 0 || tetrisOrder != 0) print("BSS ej nollad!\n");
+    
     // star spel, fisheryates, spawn, (actions som triggrar annat i rule ),  lock, clearLine, gameOverCheck, spawn, repeat
     init();
 

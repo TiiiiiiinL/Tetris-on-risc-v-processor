@@ -11,6 +11,7 @@ drawSprite(): a routine that draws a sprite to the screen at some location
 #include <stdlib.h>
 #include "scoreSprites.h"
 #include "rule.h"
+#include "vga.h"
 
 // #include "altera_up_avalon_character_buffer.h"
 //  Documentation talks about this on page 17 but i need the header file somehow
@@ -497,7 +498,7 @@ void drawRow(int y)
     }
 }
 
-void animatedLoss(int point)
+void animatedLoss()
 {
     clearQueue(0);
     clearQueue(1);
