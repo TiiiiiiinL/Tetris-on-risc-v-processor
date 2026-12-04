@@ -133,7 +133,7 @@ int main()
 
     int lastSprite0[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
     int lastSprite1[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
-    // a random sprite which is a t piece in this case, used to test drawing
+// a random sprite which is a t piece in this case, used to test drawing
 
     // star spel, fisheryates, spawn, (actions som triggrar annat i rule ),  lock, clearLine, gameOverCheck, spawn, repeat
 
@@ -172,7 +172,7 @@ int main()
     currentSpriteLastY = currentSpriteY;
 
     coordsToSprite();
-
+    coordsToNextSprite();
     // draw queue on first frame with sprite in it
     drawQueue(sprite, 0);
     frameNeedsToChange = 1;
@@ -205,6 +205,7 @@ int main()
                 currentSpriteX = blockX;
                 currentSpriteY = blockY;
                 coordsToSprite();
+                coordsToNextSprite();
                 for (int i = 0; i < 4; i++)
                 {
                     for (int j = 0; j < 4; j++)
@@ -221,7 +222,7 @@ int main()
                 // rita om border, queue TEMPORÄRT
                 // drawBorder(0);
                 clearQueue(0);
-                drawQueue(sprite, 0); // ksk ändras till att göra det efter varje spawn bara
+                drawQueue(nextSprite, 0); // ksk ändras till att göra det efter varje spawn bara
 
                 // byt frame/ render nya frame
                 renderFrame();
@@ -244,6 +245,7 @@ int main()
                 currentSpriteX = blockX;
                 currentSpriteY = blockY;
                 coordsToSprite();
+                coordsToNextSprite();
                 for (int i = 0; i < 4; i++)
                 {
                     for (int j = 0; j < 4; j++)
@@ -258,7 +260,7 @@ int main()
                 drawSprite(currentSpriteX, currentSpriteY + tileFrameOffset, sprite, timerColor);
                 // drawBorder(240);
                 clearQueue(1);
-                drawQueue(sprite, 1);
+                drawQueue(nextSprite, 1);
                 renderFrame();
                 drawPlacedArray(1);
 
