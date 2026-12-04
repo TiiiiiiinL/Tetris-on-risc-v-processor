@@ -106,7 +106,6 @@ void spawn()
     }
 }
 
-
 int canPlace(int type, int rot, int px, int py)
 {
     // ta in vilka värde för att kolla canPlace innan vi kör in riktiga värde
@@ -253,6 +252,11 @@ void clearLine(int y)
     // kallas varje gång efter placerat en ruta
     int fullLine = 1;
 
+    if (y < 0 || y >= 20)
+    {
+        return;
+    }
+
     for (int x = 0; x < 10; x++)
     {
         if (board[y][x] == 0)
@@ -277,25 +281,32 @@ void clearLine(int y)
         point = point + 1;
 
         int onesPlace = point % 10;
-
-        drawScoreValue(onesPlace, 0);
-        if (point > 9)
-        {
-            int tensPlace = (point / 10) % 10;
-            drawScoreValue(tensPlace, 0);
-        }
+        int tensPlace = (point / 10) % 10;
+        int hundredsPlace = (point / 100) % 10;
         if (point > 99)
         {
-            int hundredsPlace = (point / 100) % 10;
             drawScoreValue(hundredsPlace, 0);
+            drawScoreValue(tensPlace, 1);
+            drawScoreValue(onesPlace, 2);
         }
+        else if (point > 9)
+        {
+
+            drawScoreValue(tensPlace, 0);
+            drawScoreValue(onesPlace, 1);
+        }
+        else
+        {
+            drawScoreValue(onesPlace, 0);
+        }
+
         clearLine(y);
     }
 }
 
 void clearBoardArray()
 {
-    for (int i = 20; i > 0; i--)
+    for (int i = 19; i >= 0; i--)
     {
         for (int j = 0; j < 10; j++)
         {

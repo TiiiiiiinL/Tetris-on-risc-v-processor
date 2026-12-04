@@ -31,6 +31,25 @@ int blockSwitchInterrupt = 0;
 int buttonPressed = 0;
 int startGame = 0;
 
+// setup drawing variables
+
+// how far between the two frames in tiles (30 * 8 = 240px)
+int tileFrameOffset = 30;
+
+// x axis of sprite
+int currentSpriteX;
+int currentSpriteLastX;
+
+// y axis of sprite
+int currentSpriteY;
+int currentSpriteLastY;
+
+// current drawing frame
+int currentFrame = 0;
+
+int lastSprite0[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
+int lastSprite1[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
+
 // cause 16 and 18 from lab 3
 // zixuan
 /* Below is the function that will be called when an interrupt is triggered. */
@@ -124,58 +143,9 @@ void init() // behöver resättas ig maybe
     enable_interrupt();
 }
 
-// TODO
-// fix y offset for frame 1 and 2
-// add edge collision
-// add draw 2darray (placed blocks)
-// add row clear animation
-
-int main()
+void startup()
 {
-    // start interuppts
-    init();
-    // setup drawing variables
 
-    // how far between the two frames in tiles (30 * 8 = 240px)
-    int tileFrameOffset = 30;
-
-    // x axis of sprite
-    int currentSpriteX;
-    int currentSpriteLastX;
-
-    // y axis of sprite
-    int currentSpriteY;
-    int currentSpriteLastY;
-
-    // current drawing frame
-    int currentFrame = 0;
-
-    int lastSprite0[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
-    int lastSprite1[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
-
-    // star spel, fisheryates, spawn, (actions som triggrar annat i rule ),  lock, clearLine, gameOverCheck, spawn, repeat
-
-    // clear both frames
-    clearBuffer();
-    drawScoreText(1, 1, score, 0);
-    drawScoreText(1, 1, score, 1);
-    drawScoreValue(0, 0);
-    /*
-    drawScoreValue(1, 1);
-    drawScoreValue(2, 2);
-    drawScoreValue(3, 3);
-    drawScoreValue(4, 4);
-    drawScoreValue(5, 5);
-    drawScoreValue(6, 6);
-    drawScoreValue(7, 7);
-    drawScoreValue(8, 8);
-    drawScoreValue(9, 9);
-    */
-    // draw border on first frame
-    drawBorder(0);
-    drawBorder(240);
-
-    // func wait for start button
     while (startGame == 0)
     {
         for (volatile int i = 0; i < 10; i++)
@@ -200,6 +170,43 @@ int main()
     // draw queue on first frame with sprite in it
     drawQueue(sprite, 0);
     frameNeedsToChange = 1;
+    print("started");
+}
+
+// TODO
+// fix y offset for frame 1 and 2
+// add edge collision
+// add draw 2darray (placed blocks)
+// add row clear animation
+
+int main()
+{
+    // star spel, fisheryates, spawn, (actions som triggrar annat i rule ),  lock, clearLine, gameOverCheck, spawn, repeat
+    init();
+
+    // clear both frames
+    clearBuffer();
+    drawScoreText(1, 1, score, 0);
+    drawScoreText(1, 1, score, 1);
+    drawScoreValue(0, 0);
+    /*
+    drawScoreValue(1, 1);
+    drawScoreValue(2, 2);
+    drawScoreValue(3, 3);
+    drawScoreValue(4, 4);
+    drawScoreValue(5, 5);
+    drawScoreValue(6, 6);
+    drawScoreValue(7, 7);
+    drawScoreValue(8, 8);
+    drawScoreValue(9, 9);
+    */
+    // draw border on first frame
+    drawBorder(0);
+    drawBorder(240);
+
+    // waits for startbutton
+    startup();
+
     int whileLoop = 1;
     // hela tiden
     while (whileLoop)
@@ -284,25 +291,23 @@ int main()
                     asm volatile("nop");
                 }*/
             }
-            
+
             if (gameOverCheck() == 0)
             {
                 startGame = 0;
 
-                // add print gameover and score
-
-                while (startGame == 0)
-                {
-                    for (volatile int i = 0; i < 10; i++)
-                    {
-                        asm volatile("nop");
-                    }
-                }
+                clearBoardArray();
                 clearPlacedArray(0);
                 clearPlacedArray(1);
+
+                gameCheck = 1;
+                point = 0;
+                currentFrame = 0;
+                tetrisOrder = 0;
+                startup();
+
                 // confusing naming but above is drawings
                 //  below is the logic array
-                clearBoardArray();
             }
         }
     }
