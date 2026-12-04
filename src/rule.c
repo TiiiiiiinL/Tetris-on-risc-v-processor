@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "vga.h"
+#include "rule.h"
 /*
 TODO:
 Blocks //
@@ -14,6 +15,8 @@ ShuffleBag
 
 */
 
+extern int *snapl;
+
 int board[20][10];
 // startpunkt för piece centrum börjar i (0,5)
 //(y,x)
@@ -23,6 +26,7 @@ int blockX;
 int blockY;
 int tetrisOrder = 0;
 int point = 0;
+int gameCheck = 1;
 
 int forms[7][4][4][2] = { // blockType, blockrotation(moturs), blocktile, block coordinate
                          {// 0, O
@@ -55,23 +59,23 @@ int forms[7][4][4][2] = { // blockType, blockrotation(moturs), blocktile, block 
                           {{1, 0}, {2, 0}, {1, 1}, {1, 2}},
                           {{0, 1}, {1, 1}, {2, 1}, {2, 2}},
                           {{1, 0}, {1, 1}, {0, 2}, {1, 2}}},
-                         {// 7, T
+                         {// 6, T
                           {{1, 0}, {0, 1}, {1, 1}, {2, 1}},
                           {{1, 0}, {1, 1}, {2, 1}, {1, 2}},
                           {{0, 1}, {1, 1}, {2, 1}, {1, 2}},
                           {{1, 0}, {0, 1}, {1, 1}, {1, 2}}}};
 
-int tetrisShapes[7] = {1, 2, 3, 4, 5, 6, 7}; // se nedan för nummer motsvarar
-/*
-void fisherYates(int tetrisShapes[])
+int tetrisShapes[7] = {0, 1, 2, 3, 4, 5, 6}; // se nedan för nummer motsvarar
+
+void fisherYates()
 {
     // bestämmer vilken ordning block landa
     // landa alla en gång och sen igen när vi är klar
     for (int i = 6; i > 0; i--)
     {
-        // int min = 0;
-        // int max = i;
-        //  int x = rand() % (max - min + 1) + min;
+        int min = 0;
+        int max = i;
+        int x = *snapl % (max - min + 1) + min;
 
         int temp = tetrisShapes[i];
         tetrisShapes[i] = tetrisShapes[x];
@@ -101,7 +105,8 @@ void spawn()
         // om den lika med 0, något lika med forms[0][0][k][] och för k går genom alla 4 och plussa på (0,4)på x och y lägga de???
     }
 }
-*/
+
+
 int canPlace(int type, int rot, int px, int py)
 {
     // ta in vilka värde för att kolla canPlace innan vi kör in riktiga värde
@@ -109,8 +114,8 @@ int canPlace(int type, int rot, int px, int py)
 
     for (int i = 0; i < 4; i++)
     {
-        int x = forms[type - 1][rot][i][0] + px;
-        int y = forms[type - 1][rot][i][1] + py;
+        int x = forms[type][rot][i][0] + px;
+        int y = forms[type][rot][i][1] + py;
 
         if (x > 9 || x < 0 || y > 19 || y < 0 || board[y][x] != 0)
         {
@@ -125,30 +130,47 @@ void lock()
 {
     // det här ska kopplas med canPlace på nåt sätt
     // en block ska lock om block inte kan flyttas ner mer
+    int bottomLineNr = 0;
+
     if (canPlace(blockType, blockRotation, blockX, blockY + 1) == 0)
     {
         int canLand = 0;
 
         for (int i = 0; i < 4; i++)
         {
-            int y = forms[blockType - 1][blockRotation][i][1] + blockY;
-            int x = forms[blockType - 1][blockRotation][i][0] + blockX;
+            int y = forms[blockType][blockRotation][i][1] + blockY;
+            int x = forms[blockType][blockRotation][i][0] + blockX;
 
-            if (board[y + 1][x] != 0 || y == 19)
+            if (y == 19 || board[y + 1][x] != 0)
             {                // den kan inte placeras i luften
                 canLand = 1; // rework eller att den landa på golvet
+            }
+            if (bottomLineNr < y)
+            {
+                bottomLineNr = y;
             }
         }
 
         for (int i = 0; i < 4; i++)
         {
-            int y = forms[blockType - 1][blockRotation][i][1] + blockY;
-            int x = forms[blockType - 1][blockRotation][i][0] + blockX;
+            int y = forms[blockType][blockRotation][i][1] + blockY;
+            int x = forms[blockType][blockRotation][i][0] + blockX;
 
             if (canLand == 1)
             {                    // den kan inte placeras i luften
                 board[y][x] = 1; // behöver vi olika siffror? fråga jonas
             }
+        }
+        clearLine(bottomLineNr - 3);
+        clearLine(bottomLineNr - 2);
+        clearLine(bottomLineNr - 1);
+        clearLine(bottomLineNr); // uppifrån ner så kan man undvika problem som att 2rad full efter varandra men faller ner och d blir vårt att kontrollera
+        bottomLineNr = 0;
+        spawn();
+        if (canPlace(blockType, blockRotation, blockX + 1, blockY) == 0)
+        {
+            gameCheck = 0;
+            point = 0;
         }
     }
 }
@@ -170,14 +192,14 @@ void moveRight()
 }
 
 void rotationEgdeCheck(int rot)
-{
+{ // undersök om det behövvs vid botten och vänster
     // kolla om vi e på höger sidan eller vänster
     // kolla om vi har ngt block som e utanför gränsen
     for (int i = 0; i < 4; i++)
     {
         int x = forms[blockType][rot][i][0] + blockX;
         // jag tro lowk att vi inte kommer gå öer gränser på höger sidan
-        if (x > 9)
+        if (x > 9 && canPlace(blockType, blockRotation, blockX - 1, blockY) == 1)
         {
             blockX--;
             rotationEgdeCheck(rot);
@@ -230,6 +252,7 @@ void clearLine(int y)
 
     // kallas varje gång efter placerat en ruta
     int fullLine = 1;
+
     for (int x = 0; x < 10; x++)
     {
         if (board[y][x] == 0)
@@ -270,21 +293,34 @@ void clearLine(int y)
     }
 }
 
+void clearBoardArray()
+{
+    for (int i = 20; i > 0; i--)
+    {
+        for (int j = 0; j < 10; j++)
+        {
+            board[i][j] = 0;
+        }
+    }
+}
+
 void timeToMove()
 {
-    blockY++;
-    lock(); // kolla om den behöver låsas
+    if (canPlace(blockType, blockRotation, blockX, blockY + 1) == 1)
+    {
+        blockY++;
+    }
+    else
+    {
+        lock();
+    } // kolla om den behöver låsas
 }
 
 int gameOverCheck()
-{
-    int gameCheck = 1;
-
-    if (board[0][4] != 0 && board[0][5] != 0)
-    {                  // skulle vara bättre om det gick typ try(spawn)??
-        gameCheck = 0; // gameOver
-        point = 0;
-    }
-
+{ // en restart funktion
     return gameCheck;
 }
+
+// combo?
+
+//

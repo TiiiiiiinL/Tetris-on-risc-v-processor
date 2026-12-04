@@ -6,13 +6,12 @@ extern void enable_interrupt();
 #include <stdlib.h>
 #include "scoreSprites.h"
 
-// star spel, fisheryates, spawn, (actions som triggrar annat i rule ),  lock, clearLine, gameOverCheck, spawn, repeat
-
 // zixuan n jonas
 volatile int *status = (volatile int *)0x04000020; // timeout
 volatile int *control = (volatile int *)0x04000024;
 volatile int *periodl = (volatile int *)0x04000028;
 volatile int *periodh = (volatile int *)0x0400002C;
+volatile int *snapl = (volatile int *)0x04000030;
 
 // button #0
 // jonas
@@ -25,8 +24,12 @@ volatile int *switches = (volatile int *)0x04000010;
 volatile int *switchInterruptmask = (volatile int *)0x04000018;
 volatile int *switchEdgecapture = (volatile int *)0x0400001c;
 
-int currentSpriteX = 0;
-int currentSpriteLastX = -1;
+volatile int frameNeedsToChange = 0;
+
+int timerColor = 0;
+int blockSwitchInterrupt = 0;
+int buttonPressed = 0;
+int startGame = 0;
 
 // cause 16 and 18 from lab 3
 // zixuan
@@ -39,56 +42,80 @@ void handle_interrupt(unsigned cause)
     { // jonas
         // timer
         *status = 0;
+        timerColor = (timerColor + 1) % 3;
+
         // anropa en funktion som gör att blockY + 1
         timeToMove();
+        frameNeedsToChange = 1;
     }
 
     if (cause == 17) // behöver rising edge
     {
         int state = 0b1111111111 & *switchEdgecapture;
-        *switchEdgecapture = state;
-
         // state blir alla switches oavsett just nu
 
-        switch (state)
+        if ((state & 0b1) && (*switches & 0b1))
         {
-        case 1: // right
             print("1");
             moveRight();
-            break;
-        case 2: // left
+            frameNeedsToChange = 1;
+        } // right
+
+        if ((state & 0b10) && (*switches & 0b10))
+        {
             print("2");
             moveLeft();
-            break;
-        case 4: // rotate
+            frameNeedsToChange = 1;
+        } // left
+
+        if ((state & 0b100) && (*switches & 0b100))
+        {
             print("3");
             rotation();
-            break;
-        default:
-            print("no");
-            break;
+            frameNeedsToChange = 1;
+        } // rotate
+
+        for (volatile int i = 0; i < 100000; i++)
+        {
+            asm volatile("nop");
         }
 
         // is the switch rising or falling edge?? or both?
-
+        *switchEdgecapture = state;
         // reset bit
     }
 
     if (cause == 18) // hard drop, se till att den bara ska va rising egde
     {
         *edgecapture = *edgecapture & 0b1;
+        if (startGame == 0)
+        {
+            buttonPressed = 1;
+            startGame = 1;
+            return;
+        }
+
+        if (buttonPressed == 1)
+        {
+            buttonPressed = 0;
+            return;
+        }
+        else if (buttonPressed == 0)
+        {
+            buttonPressed = 1;
+        }
         print("button");
-        currentSpriteLastX--;
-        currentSpriteX--;
+        hardDrop();
+        frameNeedsToChange = 1;
         // button
     }
 }
 
-void init()
+void init() // behöver resättas ig maybe
 {
     // period 30 miljoner tror jag det var i lab 3, 1 sek
     *periodl = 0b1100011010111111;
-    *periodh = 0b101101;
+    *periodh = 0b11111111;
 
     *control = 0b111;
 
@@ -105,26 +132,30 @@ void init()
 
 int main()
 {
-    // start interuppt
+    // start interuppts
     init();
-
     // setup drawing variables
 
     // how far between the two frames in tiles (30 * 8 = 240px)
     int tileFrameOffset = 30;
 
     // x axis of sprite
+    int currentSpriteX;
+    int currentSpriteLastX;
 
     // y axis of sprite
-    int currentSpriteY = 0;
+    int currentSpriteY;
+    int currentSpriteLastY;
 
     // current drawing frame
     int currentFrame = 0;
 
-    // a random sprite which is a t piece in this case, used to test drawing
-    int sprite[4][4] = {{0, 1, 0, 0}, {1, 1, 0, 0}, {0, 1, 0, 0}, {0, 0, 0, 0}};
+    int lastSprite0[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
+    int lastSprite1[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
 
-    // clear screen
+    // star spel, fisheryates, spawn, (actions som triggrar annat i rule ),  lock, clearLine, gameOverCheck, spawn, repeat
+
+    // clear both frames
     clearBuffer();
     drawScoreText(1, 1, score, 0);
     drawScoreText(1, 1, score, 1);
@@ -142,68 +173,136 @@ int main()
     */
     // draw border on first frame
     drawBorder(0);
+    drawBorder(240);
+
+    // func wait for start button
+    while (startGame == 0)
+    {
+        for (volatile int i = 0; i < 10; i++)
+        {
+            asm volatile("nop");
+        }
+    }
+
+    // randomize bag
+    fisherYates();
+    // put a block into sprite arrays
+    spawn();
+    // take the block positions to sprite arrays
+    currentSpriteX = blockX;
+    currentSpriteY = blockY;
+    currentSpriteLastX = currentSpriteX;
+    currentSpriteLastY = currentSpriteY;
+
+    // convert block coordinates to a 2d sprite array for drawing
+    coordsToSprite();
+
     // draw queue on first frame with sprite in it
     drawQueue(sprite, 0);
-
-    // draw TEMPORARY random filled in tiles on frame 1
-    for (int i = 0; i < 10; i++)
-    {
-        for (int j = 5; j < 20; j++)
-        {
-            drawTileOnGame(i, j, i % 3);
-        }
-    }
-
-    // draw TEMPORARY filled in tiles on frame two
-    for (int i = 0; i < 10; i++)
-    {
-        for (int j = 5; j < 20; j++)
-        {
-            drawTileOnGame(i, j + tileFrameOffset, i % 3);
-        }
-    }
-
+    frameNeedsToChange = 1;
+    int whileLoop = 1;
     // hela tiden
-    while (1)
+    while (whileLoop)
     {
-        // kolla vilken frame att rita på.
-        if (currentFrame == 0)
+        if (frameNeedsToChange == 1)
         {
-            // ta bort gammal sprite
-            clearSprite(currentSpriteLastX, currentSpriteY, sprite);
-            // upddatera sprite postition
-            currentSpriteX = currentSpriteX + 1;
-            currentSpriteLastX = currentSpriteLastX + 1;
-            // rita nya sprite
-            drawSprite(currentSpriteX, currentSpriteY, sprite);
-            // rita om border, queue TEMPORÄRT
-            drawBorder(0);
-            drawQueue(sprite, 0);
+            frameNeedsToChange = 0;
 
-            // byt frame/ render nya frame
-            renderFrame();
-            // uppdatera frame variable till andra
-            currentFrame++;
-            // delay i typ 1-2 sekunder
-            for (int i = 0; i < 10000000; i++)
+            // kolla vilken frame att rita på.
+            if (currentFrame == 0)
             {
-                asm volatile("nop");
+
+                // ta bort gammal sprite
+                clearSprite(currentSpriteLastX, currentSpriteLastY, lastSprite0);
+
+                // upddatera sprite postition
+                currentSpriteLastX = currentSpriteX;
+                currentSpriteLastY = currentSpriteY;
+                currentSpriteX = blockX;
+                currentSpriteY = blockY;
+                coordsToSprite();
+                for (int i = 0; i < 4; i++)
+                {
+                    for (int j = 0; j < 4; j++)
+                    {
+                        lastSprite0[i][j] = sprite[i][j];
+                    }
+                }
+                /*
+                currentSpriteX = currentSpriteX + 1;
+                currentSpriteLastX = currentSpriteLastX + 1;
+                */
+                // rita nya sprite
+                drawSprite(currentSpriteX, currentSpriteY, sprite, timerColor);
+                // rita om border, queue TEMPORÄRT
+                // drawBorder(0);
+                clearQueue(0);
+                drawQueue(sprite, 0); // ksk ändras till att göra det efter varje spawn bara
+
+                // byt frame/ render nya frame
+                renderFrame();
+                drawPlacedArray(0);
+                // uppdatera frame variable till andra
+                currentFrame++;
+                /*
+                // delay i typ 1-2 sekunder
+                for (int i = 0; i < 10000000; i++) {
+                    asm volatile("nop");
+                }*/
             }
-        }
-        else
-        {
-
-            clearSprite(currentSpriteLastX, currentSpriteY + tileFrameOffset, sprite);
-            currentSpriteX = currentSpriteX + 1;
-            currentSpriteLastX = currentSpriteLastX + 1;
-            drawSprite(currentSpriteX, currentSpriteY + tileFrameOffset, sprite);
-            drawBorder(240);
-            drawQueue(sprite, 1);
-            renderFrame();
-            currentFrame--;
-            for (int i = 0; i < 10000000; i++)
+            else
             {
-                asm volatile("nop");
+
+                clearSprite(currentSpriteLastX, currentSpriteLastY + tileFrameOffset, lastSprite1);
+
+                currentSpriteLastX = currentSpriteX;
+                currentSpriteLastY = currentSpriteY;
+                currentSpriteX = blockX;
+                currentSpriteY = blockY;
+                coordsToSprite();
+                for (int i = 0; i < 4; i++)
+                {
+                    for (int j = 0; j < 4; j++)
+                    {
+                        lastSprite1[i][j] = sprite[i][j];
+                    }
+                }
+                /*
+                currentSpriteX = currentSpriteX + 1;
+                currentSpriteLastX = currentSpriteLastX + 1;
+                */
+                drawSprite(currentSpriteX, currentSpriteY + tileFrameOffset, sprite, timerColor);
+                // drawBorder(240);
+                clearQueue(1);
+                drawQueue(sprite, 1);
+                renderFrame();
+                drawPlacedArray(1);
+
+                currentFrame--;
+                /*
+                for (int i = 0; i < 10000000; i++) {
+                    asm volatile("nop");
+                }*/
+            }
+            
+            if (gameOverCheck() == 0)
+            {
+                startGame = 0;
+
+                // add print gameover and score
+
+                while (startGame == 0)
+                {
+                    for (volatile int i = 0; i < 10; i++)
+                    {
+                        asm volatile("nop");
+                    }
+                }
+                clearPlacedArray(0);
+                clearPlacedArray(1);
+                // confusing naming but above is drawings
+                //  below is the logic array
+                clearBoardArray();
             }
         }
     }
