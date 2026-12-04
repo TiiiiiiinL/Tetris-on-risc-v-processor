@@ -322,7 +322,7 @@ int main()
                 *interruptmask = 0b0;
                 *switchInterruptmask = 0b000;
                 startGame = 0;
-                animatedLoss(point);
+                animatedLoss();
 
                 clearBoardArray();
                 clearPlacedArray(0);
