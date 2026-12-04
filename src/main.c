@@ -215,13 +215,15 @@ void startup()
 int main()
 {
     print("main\n");
-    if (startGame != 0 || tetrisOrder != 0) print("BSS ej nollad!\n");
+    
     
     // star spel, fisheryates, spawn, (actions som triggrar annat i rule ),  lock, clearLine, gameOverCheck, spawn, repeat
     init();
+    print("init klar\n");
 
     // clear both frames
     clearBuffer();
+    print("clear klar\n");
     drawScoreText(1, 1, score, 0);
     drawScoreText(1, 1, score, 1);
     /*
@@ -238,6 +240,7 @@ int main()
     // draw border on first frame
     drawBorder(0);
     drawBorder(240);
+    print("ritat klart\n");
 
     // waits for startbutton
     startup();
