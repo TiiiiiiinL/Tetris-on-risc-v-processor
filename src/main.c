@@ -29,6 +29,7 @@ int timerColor = 0;
 int blockSwitchInterrupt = 0;
 int buttonPressed = 0;
 int startGame = 0;
+int reset = 0;
 
 // setup drawing variables
 
@@ -201,11 +202,16 @@ void startup()
     // draw queue on first frame with sprite in it
     drawQueue(sprite, 0);
     drawScoreValue(0, 0, 0);
-    drawScoreValue(0, 1, 0);
-    drawScoreValue(0, 2, 0);
     drawScoreValue(0, 0, 240);
-    drawScoreValue(0, 1, 240);
-    drawScoreValue(0, 2, 240);
+    if (reset == 1)
+    {
+        drawScoreValue(0, 1, 0);
+        drawScoreValue(0, 2, 0);
+        drawScoreValue(0, 1, 240);
+        drawScoreValue(0, 2, 240);
+        reset = 0;
+    }
+
     frameNeedsToChange = 1;
     print("started");
 }
@@ -340,6 +346,7 @@ int main()
                 *edgecapture = 0b1;
                 *switchInterruptmask = 0b111;
                 point = 0;
+                reset = 1;
 
                 startup();
 

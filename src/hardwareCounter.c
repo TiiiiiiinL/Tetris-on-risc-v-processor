@@ -1,4 +1,4 @@
-/*
+
 #include "vga.h"
 extern void print(const char *);
 extern void print_dec(unsigned int x);
@@ -17,7 +17,7 @@ print(“\nTimeforfoo() was :“);
 print_dec(foo_time);
 print(“\n”);
 */
-/*
+
 void clearCounters()
 {
     asm volatile("csrw mcycle, x0");
@@ -103,4 +103,3 @@ void printCounters(char *function)
 // timing lock
 // timing spawn, move rotate
 // clear line
-*/

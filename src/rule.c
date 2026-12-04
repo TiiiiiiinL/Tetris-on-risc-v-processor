@@ -76,7 +76,7 @@ void fisherYates()
         int min = 0;
         int max = i;
 
-        *snapl=1;
+        *snapl = 1;
         int x = *snapl % (max - min + 1) + min;
 
         int temp = tetrisShapes[i];
@@ -99,10 +99,9 @@ void spawn()
         fisherYates();
         tetrisOrder = 0;
     }
-        // på nåt sätt vill vi koppla det här med forms[][][][]
-        // ksk ba liksom basera på block X och Y och sedan plasera alla andra beroende på det
-        // om den lika med 0, något lika med forms[0][0][k][] och för k går genom alla 4 och plussa på (0,4)på x och y lägga de???
-    
+    // på nåt sätt vill vi koppla det här med forms[][][][]
+    // ksk ba liksom basera på block X och Y och sedan plasera alla andra beroende på det
+    // om den lika med 0, något lika med forms[0][0][k][] och för k går genom alla 4 och plussa på (0,4)på x och y lägga de???
 }
 
 int canPlace(int type, int rot, int px, int py)
@@ -201,7 +200,8 @@ void rotationEgdeCheck(int rot)
             blockX--;
             rotationEgdeCheck(rot);
         }
-        else if (x < 0 && canPlace(blockType, blockRotation, blockX + 1, blockY) == 1) {
+        else if (x < 0 && canPlace(blockType, blockRotation, blockX + 1, blockY) == 1)
+        {
             blockX++;
             rotationEgdeCheck(rot);
         }
@@ -252,7 +252,8 @@ void clearLine(int y)
     // gör så med alla rader och sätt rad[0][x] till alla nollor
 
     // kallas varje gång efter placerat en ruta
-    if(y<0 || y>19){
+    if (y < 0 || y > 19)
+    {
         return;
     }
 
@@ -287,33 +288,17 @@ void clearLine(int y)
         {
             board[0][k] = 0;
         }
-        point = point + 10;
+        point = point + (5 * point);
 
         int onesPlace = point % 10;
         int tensPlace = (point / 10) % 10;
         int hundredsPlace = (point / 100) % 10;
-        if (point > 99)
-        {
-            drawScoreValue(hundredsPlace, 0, 0);
-            drawScoreValue(tensPlace, 1, 0);
-            drawScoreValue(onesPlace, 2, 0);
-            drawScoreValue(hundredsPlace, 0, 240);
-            drawScoreValue(tensPlace, 1, 240);
-            drawScoreValue(onesPlace, 2, 240);
-        }
-        else if (point > 9)
-        {
-
-            drawScoreValue(tensPlace, 0, 0);
-            drawScoreValue(onesPlace, 1, 0);
-            drawScoreValue(tensPlace, 0, 240);
-            drawScoreValue(onesPlace, 1, 240);
-        }
-        else
-        {
-            drawScoreValue(onesPlace, 0, 0);
-            drawScoreValue(onesPlace, 0, 240);
-        }
+        drawScoreValue(hundredsPlace, 0, 0);
+        drawScoreValue(tensPlace, 1, 0);
+        drawScoreValue(onesPlace, 2, 0);
+        drawScoreValue(hundredsPlace, 0, 240);
+        drawScoreValue(tensPlace, 1, 240);
+        drawScoreValue(onesPlace, 2, 240);
 
         clearLine(y);
     }

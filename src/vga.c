@@ -519,22 +519,12 @@ void animatedLoss()
     int onesPlace = point % 10;
     int tensPlace = (point / 10) % 10;
     int hundredsPlace = (point / 100) % 10;
-    if (point > 99)
-    {
-        drawScoreValue(hundredsPlace, 27, 115);
-        drawScoreValue(tensPlace, 28, 115);
-        drawScoreValue(onesPlace, 29, 115);
-    }
-    else if (point > 9)
-    {
-
-        drawScoreValue(tensPlace, 27, 115);
-        drawScoreValue(onesPlace, 28, 115);
-    }
-    else
-    {
-        drawScoreValue(onesPlace, 27, 115);
-    }
+    drawScoreValue(hundredsPlace, 0, 0);
+    drawScoreValue(tensPlace, 1, 0);
+    drawScoreValue(onesPlace, 2, 0);
+    drawScoreValue(hundredsPlace, 0, 240);
+    drawScoreValue(tensPlace, 1, 240);
+    drawScoreValue(onesPlace, 2, 240);
 
     for (int i = 0; i < 10; i++)
     {
