@@ -2,8 +2,7 @@ extern void print(const char *);
 extern void enable_interrupt();
 #include "vga.h"
 #include "rule.h"
-#include <stdio.h>
-#include <stdlib.h>
+#include "hardwareCounter.h"
 #include "scoreSprites.h"
 
 // zixuan n jonas
