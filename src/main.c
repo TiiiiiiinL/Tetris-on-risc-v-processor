@@ -337,6 +337,7 @@ int main()
                 currentFrame = 0;
                 tetrisOrder = 0;
                 *interruptmask = 0b1;
+                *edgecapture = 0b1;   
                 *switchInterruptmask = 0b111;
                 startup();
 
