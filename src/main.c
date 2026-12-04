@@ -168,7 +168,7 @@ void init() // behöver resättas ig maybe
     *control = 0b111;
     *interruptmask = 0b1;
     *switchInterruptmask = 0b111;
-    
+
     enable_interrupt();
 }
 
@@ -322,7 +322,7 @@ int main()
                 *interruptmask = 0b0;
                 *switchInterruptmask = 0b000;
                 startGame = 0;
-                animatedLoss();
+                animatedLoss(point);
 
                 clearBoardArray();
                 clearPlacedArray(0);
