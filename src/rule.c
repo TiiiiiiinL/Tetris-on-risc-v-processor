@@ -287,7 +287,7 @@ void clearLine(int y)
         {
             board[0][k] = 0;
         }
-        point = point + 1;
+        point = point + 10;
 
         int onesPlace = point % 10;
         int tensPlace = (point / 10) % 10;
