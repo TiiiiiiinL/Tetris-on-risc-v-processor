@@ -168,7 +168,6 @@ void lock()
         if (canPlace(blockType, blockRotation, blockX + 1, blockY) == 0)
         {
             gameCheck = 0;
-            point = 0;
         }
     }
 }

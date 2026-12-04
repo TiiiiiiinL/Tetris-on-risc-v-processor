@@ -339,6 +339,8 @@ int main()
                 *interruptmask = 0b1;
                 *edgecapture = 0b1;
                 *switchInterruptmask = 0b111;
+                point = 0;
+
                 startup();
 
                 // confusing naming but above is drawings
