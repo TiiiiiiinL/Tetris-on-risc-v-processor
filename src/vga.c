@@ -39,7 +39,6 @@ volatile int *VGACTRl = (volatile int *)0x04000100;
 int sprite[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
 int nextSprite[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
 
-
 // change name?
 unsigned int y_ofs = 0;
 
@@ -474,7 +473,6 @@ void coordsToNextSprite()
         int y = forms[tetrisShapes[tetrisOrder]][0][i][1];
         nextSprite[x][y] = 1;
     }
-    
 }
 
 int jonasX = 20;
@@ -498,7 +496,7 @@ void drawRow(int y)
     }
 }
 
-void animatedLoss()
+void animatedLoss(int point)
 {
     clearQueue(0);
     clearQueue(1);
