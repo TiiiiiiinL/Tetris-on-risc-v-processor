@@ -156,14 +156,19 @@ void handle_interrupt(unsigned cause)
 void init() // behöver resättas ig maybe
 {
     // period 30 miljoner tror jag det var i lab 3, 1 sek
+    *control = 0;
+    
     *periodl = 0b1100011010111111;
     *periodh = 0b11111111;
 
-    *control = 0b111;
+    *status = 0;
+    *edgecapture = 0xFFFFFFFF;
+    *switchEdgecapture = 0xFFFFFFFF;
 
+    *control = 0b111;
     *interruptmask = 0b1;
     *switchInterruptmask = 0b111;
-    *edgecapture = 0xFFFFFFFF;
+    
     enable_interrupt();
 }
 
