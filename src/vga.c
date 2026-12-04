@@ -243,11 +243,8 @@ void drawScoreValue(int point, int xOffset)
     {
         for (int j = 0; j < 8; j++)
         {
-            if (zero[i][j] > 0)
-            {
-                putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 0), 0);
-                putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 1), 0);
-            }
+            putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 0), 0);
+            putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 1), 0);
         }
     }
 

@@ -125,6 +125,28 @@ void handle_interrupt(unsigned cause)
         }
         print("button");
         hardDrop();
+        /*
+        point = point + point + 3;
+        int onesPlace = point % 10;
+        int tensPlace = (point / 10) % 10;
+        int hundredsPlace = (point / 100) % 10;
+        if (point > 99)
+        {
+            drawScoreValue(hundredsPlace, 0);
+            drawScoreValue(tensPlace, 1);
+            drawScoreValue(onesPlace, 2);
+        }
+        else if (point > 9)
+        {
+
+            drawScoreValue(tensPlace, 0);
+            drawScoreValue(onesPlace, 1);
+        }
+        else
+        {
+            drawScoreValue(onesPlace, 0);
+        }
+        */
         frameNeedsToChange = 1;
         // button
     }
@@ -169,14 +191,15 @@ void startup()
 
     // draw queue on first frame with sprite in it
     drawQueue(sprite, 0);
+    drawScoreValue(0, 0);
+    drawScoreValue(0, 1);
+    drawScoreValue(0, 2);
     frameNeedsToChange = 1;
     print("started");
 }
 
 // TODO
 // fix y offset for frame 1 and 2
-// add edge collision
-// add draw 2darray (placed blocks)
 // add row clear animation
 
 int main()
@@ -188,7 +211,6 @@ int main()
     clearBuffer();
     drawScoreText(1, 1, score, 0);
     drawScoreText(1, 1, score, 1);
-    drawScoreValue(0, 0);
     /*
     drawScoreValue(1, 1);
     drawScoreValue(2, 2);
@@ -241,21 +263,14 @@ int main()
                 */
                 // rita nya sprite
                 drawSprite(currentSpriteX, currentSpriteY, sprite, timerColor);
-                // rita om border, queue TEMPORÄRT
-                // drawBorder(0);
                 clearQueue(0);
                 drawQueue(sprite, 0); // ksk ändras till att göra det efter varje spawn bara
 
                 // byt frame/ render nya frame
                 renderFrame();
                 drawPlacedArray(0);
-                // uppdatera frame variable till andra
+
                 currentFrame++;
-                /*
-                // delay i typ 1-2 sekunder
-                for (int i = 0; i < 10000000; i++) {
-                    asm volatile("nop");
-                }*/
             }
             else
             {
@@ -279,17 +294,12 @@ int main()
                 currentSpriteLastX = currentSpriteLastX + 1;
                 */
                 drawSprite(currentSpriteX, currentSpriteY + tileFrameOffset, sprite, timerColor);
-                // drawBorder(240);
                 clearQueue(1);
                 drawQueue(sprite, 1);
                 renderFrame();
                 drawPlacedArray(1);
 
                 currentFrame--;
-                /*
-                for (int i = 0; i < 10000000; i++) {
-                    asm volatile("nop");
-                }*/
             }
 
             if (gameOverCheck() == 0)
@@ -312,3 +322,5 @@ int main()
         }
     }
 }
+
+// https://faculty-web.msoe.edu/johnsontimoj/EE3921/files3921/ug_m10_ufm.pdf
