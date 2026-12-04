@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include "vga.h"
 /*
 TODO:
 Blocks //
@@ -250,7 +251,21 @@ void clearLine(int y)
         {
             board[0][k] = 0;
         }
-        point = point + 100;
+        point = point + 1;
+
+        int onesPlace = point % 10;
+
+        drawScoreValue(onesPlace, 0);
+        if (point > 9)
+        {
+            int tensPlace = (point / 10) % 10;
+            drawScoreValue(tensPlace, 0);
+        }
+        if (point > 99)
+        {
+            int hundredsPlace = (point / 100) % 10;
+            drawScoreValue(hundredsPlace, 0);
+        }
         clearLine(y);
     }
 }
