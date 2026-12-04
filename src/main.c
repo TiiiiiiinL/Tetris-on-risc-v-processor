@@ -4,6 +4,7 @@ extern void enable_interrupt();
 #include "rule.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include "scoreSprites.h"
 
 // zixuan n jonas
 volatile int *status = (volatile int *)0x04000020; // timeout
@@ -119,7 +120,7 @@ void init() // behöver resättas ig maybe
     *control = 0b111;
 
     *interruptmask = 0b1;
-    *switchInterruptmask = 0b1111111111;
+    *switchInterruptmask = 0b111;
     enable_interrupt();
 }
 
@@ -156,8 +157,21 @@ int main()
 
     // clear both frames
     clearBuffer();
-
-    // draw border on both frames
+    drawScoreText(1, 1, score, 0);
+    drawScoreText(1, 1, score, 1);
+    drawScoreValue(0, 0);
+    /*
+    drawScoreValue(1, 1);
+    drawScoreValue(2, 2);
+    drawScoreValue(3, 3);
+    drawScoreValue(4, 4);
+    drawScoreValue(5, 5);
+    drawScoreValue(6, 6);
+    drawScoreValue(7, 7);
+    drawScoreValue(8, 8);
+    drawScoreValue(9, 9);
+    */
+    // draw border on first frame
     drawBorder(0);
     drawBorder(240);
 

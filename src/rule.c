@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include "vga.h"
 #include "rule.h"
 /*
 TODO:
@@ -104,6 +105,7 @@ void spawn()
         // om den lika med 0, något lika med forms[0][0][k][] och för k går genom alla 4 och plussa på (0,4)på x och y lägga de???
     }
 }
+
 
 int canPlace(int type, int rot, int px, int py)
 {
@@ -272,9 +274,22 @@ void clearLine(int y)
         {
             board[0][k] = 0;
         }
-        point = point + 100;
-        // clearLine(y);
-        // clearLine(y+1);
+        point = point + 1;
+
+        int onesPlace = point % 10;
+
+        drawScoreValue(onesPlace, 0);
+        if (point > 9)
+        {
+            int tensPlace = (point / 10) % 10;
+            drawScoreValue(tensPlace, 0);
+        }
+        if (point > 99)
+        {
+            int hundredsPlace = (point / 100) % 10;
+            drawScoreValue(hundredsPlace, 0);
+        }
+        clearLine(y);
     }
 }
 
