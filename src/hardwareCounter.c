@@ -31,7 +31,7 @@ void clearCounters()
     asm volatile("csrw mhpmcounter9, x0");
 }
 
-void printCounters(char *function)
+void printCounters()
 {
     unsigned int time1;
     unsigned int time2;
@@ -53,40 +53,23 @@ void printCounters(char *function)
     asm("csrr %0, mhpmcounter8" : "=r"(time8));
     asm("csrr %0, mhpmcounter9" : "=r"(time9));
 
-    print(function);
-
-    print("Execution Time");
-    print_dec(time1 / 30000000);
-
-    print("CPI");
-    print_dec(time1 / time2);
-
-    print("IPC");
-    print_dec(time2 / time1);
-
-    print("D-cache miss ratio");
-    print_dec(time5 / time3);
-
-    print("D-cache hit ratio");
-    print_dec(1 - (time5 / time3));
-
-    print("I-cache miss ratio ");
-    print_dec(time4 / time2);
-
-    print("I-cache hit ratio ");
-    print_dec(1 - (time4 / time2));
-
-    print("ALU-stall ratio");
-    print_dec(time9 / time1);
-
-    print("Memory Intensity");
-    print_dec(time3 / time2);
-
-    print("Hazard-stall ratio");
-    print_dec(time8 / time1);
-
-    print("Cache misses");
-    print_dec(time4 + time5);
+    print_dec(time1);
+    print("|||");
+    print_dec(time2);
+    print("|||");
+    print_dec(time3);
+    print("|||");
+    print_dec(time4);
+    print("|||");
+    print_dec(time5);
+    print("|||");
+    print_dec(time6);
+    print("|||");
+    print_dec(time7);
+    print("|||");
+    print_dec(time8);
+    print("|||");
+    print_dec(time9);
 }
 
 // graphics

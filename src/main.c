@@ -66,7 +66,9 @@ void handle_interrupt(unsigned cause)
         // anropa en funktion som gör att blockY + 1
         if (startGame != 0)
         {
+
             timeToMove();
+
             frameNeedsToChange = 1;
         }
     }
@@ -75,7 +77,6 @@ void handle_interrupt(unsigned cause)
     {
         int state = 0b1111111111 & *switchEdgecapture;
         // state blir alla switches oavsett just nu
-
         print("switch");
         if (state & 0b1)
         {
@@ -97,7 +98,6 @@ void handle_interrupt(unsigned cause)
             rotation();
             frameNeedsToChange = 1;
         } // rotate
-
         for (volatile int i = 0; i < 100000; i++)
         {
             asm volatile("nop");

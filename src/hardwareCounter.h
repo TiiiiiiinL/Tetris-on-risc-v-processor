@@ -3,6 +3,6 @@
 #define HARDWARECOUNTER_H
 
 void clearCounters(void);
-void printCounters(char *function);
+void printCounters(void);
 
 #endif

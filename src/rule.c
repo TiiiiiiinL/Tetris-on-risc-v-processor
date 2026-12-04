@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include "vga.h"
 #include "rule.h"
+#include "hardwareCounter.h"
 /*
 TODO:
 Blocks //
@@ -125,6 +126,7 @@ int canPlace(int type, int rot, int px, int py)
 
 void lock()
 {
+    clearCounters();
     // det här ska kopplas med canPlace på nåt sätt
     // en block ska lock om block inte kan flyttas ner mer
     int bottomLineNr = 0;
@@ -169,6 +171,7 @@ void lock()
             gameCheck = 0;
         }
     }
+    printCounters();
 }
 
 void moveLeft()
