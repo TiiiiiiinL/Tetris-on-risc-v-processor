@@ -129,6 +129,7 @@ int main()
     drawScoreText(1, 1, score, 0);
     drawScoreText(1, 1, score, 1);
     drawScoreValue(0, 0);
+    /*
     drawScoreValue(1, 1);
     drawScoreValue(2, 2);
     drawScoreValue(3, 3);
@@ -138,6 +139,7 @@ int main()
     drawScoreValue(7, 7);
     drawScoreValue(8, 8);
     drawScoreValue(9, 9);
+    */
     // draw border on first frame
     drawBorder(0);
     // draw queue on first frame with sprite in it

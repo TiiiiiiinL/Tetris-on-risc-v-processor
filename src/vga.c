@@ -221,6 +221,19 @@ void drawScoreText(int x0, int y0, int sprite[24][8], int yOffset)
 // this should be refactored but i need to finish for now
 void drawScoreValue(int point, int xOffset)
 {
+    // clear first
+    for (int i = 0; i < 4; i++)
+    {
+        for (int j = 0; j < 8; j++)
+        {
+            if (zero[i][j] > 0)
+            {
+                putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 0), 0);
+                putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 1), 0);
+            }
+        }
+    }
+
     switch (point)
     {
     case 0:
