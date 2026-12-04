@@ -74,21 +74,22 @@ void handle_interrupt(unsigned cause)
         int state = 0b1111111111 & *switchEdgecapture;
         // state blir alla switches oavsett just nu
 
-        if ((state & 0b1) && (*switches & 0b1))
+        print("switch");
+        if (state & 0b1)
         {
             print("1");
             moveRight();
             frameNeedsToChange = 1;
         } // right
 
-        if ((state & 0b10) && (*switches & 0b10))
+        if (state & 0b10)
         {
             print("2");
             moveLeft();
             frameNeedsToChange = 1;
         } // left
 
-        if ((state & 0b100) && (*switches & 0b100))
+        if (state & 0b100)
         {
             print("3");
             rotation();
@@ -101,7 +102,7 @@ void handle_interrupt(unsigned cause)
         }
 
         // is the switch rising or falling edge?? or both?
-        *switchEdgecapture = state;
+        *switchEdgecapture = 0b111;
         // reset bit
     }
 
@@ -244,7 +245,7 @@ int main()
 
     // waits for startbutton
     startup();
-
+    
     int whileLoop = 1;
     // hela tiden
     while (whileLoop)
