@@ -191,9 +191,12 @@ void startup()
 
     // draw queue on first frame with sprite in it
     drawQueue(sprite, 0);
-    drawScoreValue(0, 0);
-    drawScoreValue(0, 1);
-    drawScoreValue(0, 2);
+    drawScoreValue(0, 0, 0);
+    drawScoreValue(0, 1, 0);
+    drawScoreValue(0, 2, 0);
+    drawScoreValue(0, 0, 240);
+    drawScoreValue(0, 1, 240);
+    drawScoreValue(0, 2, 240);
     frameNeedsToChange = 1;
     print("started");
 }
@@ -304,7 +307,10 @@ int main()
 
             if (gameOverCheck() == 0)
             {
+                *interruptmask = 0b0;
+                *switchInterruptmask = 0b000;
                 startGame = 0;
+                animatedLoss();
 
                 clearBoardArray();
                 clearPlacedArray(0);
@@ -314,6 +320,8 @@ int main()
                 point = 0;
                 currentFrame = 0;
                 tetrisOrder = 0;
+                *interruptmask = 0b1;
+                *switchInterruptmask = 0b111;
                 startup();
 
                 // confusing naming but above is drawings

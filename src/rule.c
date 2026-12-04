@@ -285,19 +285,25 @@ void clearLine(int y)
         int hundredsPlace = (point / 100) % 10;
         if (point > 99)
         {
-            drawScoreValue(hundredsPlace, 0);
-            drawScoreValue(tensPlace, 1);
-            drawScoreValue(onesPlace, 2);
+            drawScoreValue(hundredsPlace, 0, 0);
+            drawScoreValue(tensPlace, 1, 0);
+            drawScoreValue(onesPlace, 2, 0);
+            drawScoreValue(hundredsPlace, 0, 240);
+            drawScoreValue(tensPlace, 1, 240);
+            drawScoreValue(onesPlace, 2, 240);
         }
         else if (point > 9)
         {
 
-            drawScoreValue(tensPlace, 0);
-            drawScoreValue(onesPlace, 1);
+            drawScoreValue(tensPlace, 0, 0);
+            drawScoreValue(onesPlace, 1, 0);
+            drawScoreValue(tensPlace, 0, 240);
+            drawScoreValue(onesPlace, 1, 240);
         }
         else
         {
-            drawScoreValue(onesPlace, 0);
+            drawScoreValue(onesPlace, 0, 0);
+            drawScoreValue(onesPlace, 0, 240);
         }
 
         clearLine(y);

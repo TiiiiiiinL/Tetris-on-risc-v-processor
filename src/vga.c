@@ -236,15 +236,15 @@ void drawScoreText(int x0, int y0, int sprite[24][8], int yOffset)
 }
 
 // this should be refactored but i need to finish for now
-void drawScoreValue(int point, int xOffset)
+void drawScoreValue(int point, int xOffset, int yOffset)
 {
     // clear first
     for (int i = 0; i < 4; i++)
     {
         for (int j = 0; j < 8; j++)
         {
-            putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 0), 0);
-            putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 1), 0);
+            putPixel(i + 32 + (5 * xOffset), j + 1 + (yOffset), 0);
+            putPixel(i + 32 + (5 * xOffset), j + 1 + (yOffset), 0);
         }
     }
 
@@ -257,8 +257,8 @@ void drawScoreValue(int point, int xOffset)
             {
                 if (zero[i][j] > 0)
                 {
-                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 0), 255);
-                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 1), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (yOffset), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (yOffset), 255);
                 }
             }
         }
@@ -270,8 +270,8 @@ void drawScoreValue(int point, int xOffset)
             {
                 if (one[i][j] > 0)
                 {
-                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 0), 255);
-                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 1), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (yOffset), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (yOffset), 255);
                 }
             }
         }
@@ -283,8 +283,8 @@ void drawScoreValue(int point, int xOffset)
             {
                 if (two[i][j] > 0)
                 {
-                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 0), 255);
-                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 1), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (yOffset), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (yOffset), 255);
                 }
             }
         }
@@ -296,8 +296,8 @@ void drawScoreValue(int point, int xOffset)
             {
                 if (three[i][j] > 0)
                 {
-                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 0), 255);
-                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 1), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (yOffset), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (yOffset), 255);
                 }
             }
         }
@@ -309,8 +309,8 @@ void drawScoreValue(int point, int xOffset)
             {
                 if (four[i][j] > 0)
                 {
-                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 0), 255);
-                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 1), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (yOffset), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (yOffset), 255);
                 }
             }
         }
@@ -322,8 +322,8 @@ void drawScoreValue(int point, int xOffset)
             {
                 if (five[i][j] > 0)
                 {
-                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 0), 255);
-                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 1), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (yOffset), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (yOffset), 255);
                 }
             }
         }
@@ -335,8 +335,8 @@ void drawScoreValue(int point, int xOffset)
             {
                 if (six[i][j] > 0)
                 {
-                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 0), 255);
-                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 1), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (yOffset), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (yOffset), 255);
                 }
             }
         }
@@ -348,8 +348,8 @@ void drawScoreValue(int point, int xOffset)
             {
                 if (seven[i][j] > 0)
                 {
-                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 0), 255);
-                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 1), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (yOffset), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (yOffset), 255);
                 }
             }
         }
@@ -361,8 +361,8 @@ void drawScoreValue(int point, int xOffset)
             {
                 if (eigth[i][j] > 0)
                 {
-                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 0), 255);
-                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 1), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (yOffset), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (yOffset), 255);
                 }
             }
         }
@@ -374,8 +374,8 @@ void drawScoreValue(int point, int xOffset)
             {
                 if (nine[i][j] > 0)
                 {
-                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 0), 255);
-                    putPixel(i + 32 + (5 * xOffset), j + 1 + (240 * 1), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (yOffset), 255);
+                    putPixel(i + 32 + (5 * xOffset), j + 1 + (yOffset), 255);
                 }
             }
         }
@@ -461,4 +461,66 @@ void picJonas()
 {
     putPixel(jonasX + 8, jonasY, 2);
     drawRect(jonasX + 8, jonasY, 10, 10, 2);
+}
+
+void drawRow(int y)
+{
+    for (int i = 0; i < 10; i++)
+    {
+        drawTileOnGame(i, y, 2);
+        drawTileOnGame(i, y + 30, 2);
+    }
+    for (volatile int i = 0; i < 1000000; i++)
+    {
+        asm volatile("nop");
+    }
+}
+
+void animatedLoss(int point)
+{
+    clearQueue(0);
+    clearQueue(1);
+    for (int i = 19; i >= 0; i--)
+    {
+        drawRow(i);
+    }
+
+    for (int i = 0; i < 6; i++)
+    {
+        for (int j = 0; j < 2; j++)
+        {
+            clearTileOnGame(2 + i, 9 + j);
+        }
+    }
+
+    drawScoreText(140, 116, score, 0);
+
+    int onesPlace = point % 10;
+    int tensPlace = (point / 10) % 10;
+    int hundredsPlace = (point / 100) % 10;
+    if (point > 99)
+    {
+        drawScoreValue(hundredsPlace, 27, 115);
+        drawScoreValue(tensPlace, 28, 115);
+        drawScoreValue(onesPlace, 29, 115);
+    }
+    else if (point > 9)
+    {
+
+        drawScoreValue(tensPlace, 27, 115);
+        drawScoreValue(onesPlace, 28, 115);
+    }
+    else
+    {
+        drawScoreValue(onesPlace, 27, 115);
+    }
+
+    for (int i = 0; i < 10; i++)
+    {
+        renderFrame();
+        for (volatile int i = 0; i < 10000000; i++)
+        {
+            asm volatile("nop");
+        }
+    }
 }
