@@ -6,6 +6,7 @@ clearScreen(): a routine that sets the screen to black (=0)
 drawSprite(): a routine that draws a sprite to the screen at some location
 (what is a sprite? Check hereLinks to an external site.)
 */
+extern void print_dec(unsigned int x);
 
 #include <stdint.h>
 #include <stdlib.h>
