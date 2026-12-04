@@ -63,7 +63,8 @@ void handle_interrupt(unsigned cause)
         timerColor = (timerColor + 1) % 3;
 
         // anropa en funktion som gör att blockY + 1
-        if (startGame != 0) {
+        if (startGame != 0)
+        {
             timeToMove();
             frameNeedsToChange = 1;
         }
@@ -158,7 +159,7 @@ void init() // behöver resättas ig maybe
 {
     // period 30 miljoner tror jag det var i lab 3, 1 sek
     *control = 0;
-    
+
     *periodl = 0b1100011010111111;
     *periodh = 0b11111111;
 
@@ -216,8 +217,7 @@ void startup()
 int main()
 {
     print("main\n");
-    
-    
+
     // star spel, fisheryates, spawn, (actions som triggrar annat i rule ),  lock, clearLine, gameOverCheck, spawn, repeat
     init();
     print("init klar\n");
@@ -245,7 +245,7 @@ int main()
 
     // waits for startbutton
     startup();
-    
+
     int whileLoop = 1;
     // hela tiden
     while (whileLoop)
@@ -326,7 +326,7 @@ int main()
                 *interruptmask = 0b0;
                 *switchInterruptmask = 0b000;
                 startGame = 0;
-                animatedLoss();
+                animatedLoss(point);
 
                 clearBoardArray();
                 clearPlacedArray(0);
