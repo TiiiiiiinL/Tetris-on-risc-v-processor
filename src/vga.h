@@ -17,7 +17,7 @@ void drawPlacedArray(int yOffset);
 void clearPlacedArray(int yOffset);
 void drawQueue(int sprite[4][4], int yOffset);
 void drawScoreText(int x0, int y0, int sprite[24][8], int yOffset);
-void drawScoreValue(int point, int xOfsset, int yOffset);
+void drawScoreValue(int singlePoint, int xOfsset, int yOffset);
 void clearQueue(int yOffset);
 void drawSprite(int x0, int y0, int sprite[4][4], uint8_t color);
 void clearSprite(int x0, int y0, int sprite[4][4]);

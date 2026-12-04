@@ -238,7 +238,7 @@ void drawScoreText(int x0, int y0, int sprite[24][8], int yOffset)
 }
 
 // this should be refactored but i need to finish for now
-void drawScoreValue(int point, int xOffset, int yOffset)
+void drawScoreValue(int singlePoint, int xOffset, int yOffset)
 {
     // clear first
     for (int i = 0; i < 4; i++)
@@ -250,7 +250,7 @@ void drawScoreValue(int point, int xOffset, int yOffset)
         }
     }
 
-    switch (point)
+    switch (singlePoint)
     {
     case 0:
         for (int i = 0; i < 4; i++)
@@ -496,7 +496,7 @@ void drawRow(int y)
     }
 }
 
-void animatedLoss(int point)
+void animatedLoss()
 {
     clearQueue(0);
     clearQueue(1);
