@@ -2,6 +2,8 @@
 #define VGA_H
 
 extern int sprite[4][4];
+extern int nextSprite[4][4];
+
 
 int colorMapper(int r, int g, int b);
 void putPixel(int x, int y, int color);
@@ -21,6 +23,7 @@ void drawSprite(int x0, int y0, int sprite[4][4], int color);
 void clearSprite(int x0, int y0, int sprite[4][4]);
 void renderFrame(void);
 void coordsToSprite(void);
+void coordsToNextSprite();
 void animatedLoss(void);
 
 #endif

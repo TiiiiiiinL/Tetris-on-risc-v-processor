@@ -187,7 +187,7 @@ void startup()
 
     // convert block coordinates to a 2d sprite array for drawing
     coordsToSprite();
-
+    coordsToNextSprite();
     // draw queue on first frame with sprite in it
     drawQueue(sprite, 0);
     drawScoreValue(0, 0, 0);
@@ -252,6 +252,7 @@ int main()
                 currentSpriteX = blockX;
                 currentSpriteY = blockY;
                 coordsToSprite();
+                coordsToNextSprite();
                 for (int i = 0; i < 4; i++)
                 {
                     for (int j = 0; j < 4; j++)
@@ -266,7 +267,7 @@ int main()
                 // rita nya sprite
                 drawSprite(currentSpriteX, currentSpriteY, sprite, timerColor);
                 clearQueue(0);
-                drawQueue(sprite, 0); // ksk ändras till att göra det efter varje spawn bara
+                drawQueue(nextSprite, 0); // ksk ändras till att göra det efter varje spawn bara
 
                 // byt frame/ render nya frame
                 renderFrame();
@@ -284,6 +285,7 @@ int main()
                 currentSpriteX = blockX;
                 currentSpriteY = blockY;
                 coordsToSprite();
+                coordsToNextSprite();
                 for (int i = 0; i < 4; i++)
                 {
                     for (int j = 0; j < 4; j++)
@@ -297,7 +299,7 @@ int main()
                 */
                 drawSprite(currentSpriteX, currentSpriteY + tileFrameOffset, sprite, timerColor);
                 clearQueue(1);
-                drawQueue(sprite, 1);
+                drawQueue(nextSprite, 1);
                 renderFrame();
                 drawPlacedArray(1);
 

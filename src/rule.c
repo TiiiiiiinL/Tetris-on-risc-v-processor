@@ -15,7 +15,7 @@ ShuffleBag
 
 */
 
-extern int *snapl;
+extern volatile int *snapl;
 
 int board[20][10];
 // startpunkt för piece centrum börjar i (0,5)
@@ -75,6 +75,8 @@ void fisherYates()
     {
         int min = 0;
         int max = i;
+
+        *snapl=1;
         int x = *snapl % (max - min + 1) + min;
 
         int temp = tetrisShapes[i];
@@ -87,23 +89,20 @@ void spawn()
 {
     // anropas efter vi starta spelet och efter den tidigare block har landats
     // kolla vilken form, beroende på form kolla i forms och ta den med rotation 0
+    blockType = tetrisShapes[tetrisOrder];
+    blockRotation = 0;
+    blockX = 4;
+    blockY = 0;
+    tetrisOrder++;
     if (tetrisOrder == 7)
     {
-        fisherYates(tetrisShapes);
+        fisherYates();
         tetrisOrder = 0;
     }
-
-    if (tetrisOrder < 7)
-    {
-        blockType = tetrisShapes[tetrisOrder];
-        blockRotation = 0;
-        blockX = 4;
-        blockY = 0;
-        tetrisOrder++;
         // på nåt sätt vill vi koppla det här med forms[][][][]
         // ksk ba liksom basera på block X och Y och sedan plasera alla andra beroende på det
         // om den lika med 0, något lika med forms[0][0][k][] och för k går genom alla 4 och plussa på (0,4)på x och y lägga de???
-    }
+    
 }
 
 int canPlace(int type, int rot, int px, int py)
@@ -250,6 +249,10 @@ void clearLine(int y)
     // gör så med alla rader och sätt rad[0][x] till alla nollor
 
     // kallas varje gång efter placerat en ruta
+    if(y<0 || y>19){
+        return;
+    }
+
     int fullLine = 1;
 
     if (y < 0 || y >= 20)

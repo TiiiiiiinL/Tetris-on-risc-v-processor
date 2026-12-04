@@ -36,6 +36,8 @@ volatile char *VGA = (volatile char *)0x08000000;
 volatile int *VGACTRl = (volatile int *)0x04000100;
 
 int sprite[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
+int nextSprite[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
+
 
 // change name?
 unsigned int y_ofs = 0;
@@ -453,6 +455,25 @@ void coordsToSprite()
         int y = forms[blockType][blockRotation][i][1];
         sprite[x][y] = 1;
     }
+}
+
+void coordsToNextSprite()
+{
+    for (int i = 0; i < 4; i++)
+    {
+        for (int j = 0; j < 4; j++)
+        {
+            nextSprite[i][j] = 0;
+        }
+    }
+
+    for (int i = 0; i < 4; i++)
+    {
+        int x = forms[tetrisShapes[tetrisOrder]][0][i][0];
+        int y = forms[tetrisShapes[tetrisOrder]][0][i][1];
+        nextSprite[x][y] = 1;
+    }
+    
 }
 
 int jonasX = 20;
