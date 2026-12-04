@@ -202,6 +202,10 @@ void rotationEgdeCheck(int rot)
             blockX--;
             rotationEgdeCheck(rot);
         }
+        else if (x < 0 && canPlace(blockType, blockRotation, blockX + 1, blockY) == 1) {
+            blockX++;
+            rotationEgdeCheck(rot);
+        }
     }
 }
 
