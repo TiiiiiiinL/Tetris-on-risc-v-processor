@@ -326,7 +326,7 @@ int main()
                 *interruptmask = 0b0;
                 *switchInterruptmask = 0b000;
                 startGame = 0;
-                animatedLoss(point);
+                animatedLoss();
 
                 clearBoardArray();
                 clearPlacedArray(0);
@@ -337,7 +337,7 @@ int main()
                 currentFrame = 0;
                 tetrisOrder = 0;
                 *interruptmask = 0b1;
-                *edgecapture = 0b1;   
+                *edgecapture = 0b1;
                 *switchInterruptmask = 0b111;
                 startup();
 

@@ -24,6 +24,6 @@ void clearSprite(int x0, int y0, int sprite[4][4]);
 void renderFrame(void);
 void coordsToSprite(void);
 void coordsToNextSprite();
-void animatedLoss(int point);
+void animatedLoss();
 
 #endif
