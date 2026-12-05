@@ -185,7 +185,9 @@ void startup()
             asm volatile("nop");
         }
     }
-
+    clearPlacedArray(0);
+    clearPlacedArray(1);
+    clearBoardArray();
     // randomize bag
     fisherYates();
     // put a block into sprite arrays
@@ -224,6 +226,29 @@ int main()
 {
     print("main\n");
 
+    print("lock air Test\n");
+    initAirLockArray();
+    testLock();
+    clearBoardArray();
+
+    print("lock place Test\n");
+    initPlacmentLockArray();
+    testLock();
+    clearBoardArray();
+
+    print("Draw empty test\n");
+    testDrawBoard();
+
+    print("Draw random test\n");
+    initRandomBoardTest();
+    testDrawBoard();
+    clearPlacedArray(0);
+
+    print("Draw full test\n");
+    initFullBoardTest();
+    testDrawBoard();
+    clearPlacedArray(0);
+
     // star spel, fisheryates, spawn, (actions som triggrar annat i rule ),  lock, clearLine, gameOverCheck, spawn, repeat
     init();
     print("init klar\n");
@@ -233,17 +258,7 @@ int main()
     print("clear klar\n");
     drawScoreText(1, 1, score, 0);
     drawScoreText(1, 1, score, 1);
-    /*
-    drawScoreValue(1, 1);
-    drawScoreValue(2, 2);
-    drawScoreValue(3, 3);
-    drawScoreValue(4, 4);
-    drawScoreValue(5, 5);
-    drawScoreValue(6, 6);
-    drawScoreValue(7, 7);
-    drawScoreValue(8, 8);
-    drawScoreValue(9, 9);
-    */
+
     // draw border on first frame
     drawBorder(0);
     drawBorder(240);
