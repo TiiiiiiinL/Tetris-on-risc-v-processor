@@ -1,5 +1,6 @@
 
 #include "vga.h"
+#include "rule.h"
 extern void print(const char *);
 extern void print_dec(unsigned int x);
 extern void printc(char s);
@@ -70,6 +71,61 @@ void printCounters()
     print_dec(time8);
     print("|||");
     print_dec(time9);
+    print("\n");
+}
+
+void initRandomBoardTest()
+{
+    for (int i = 0; i < 20; i = (2 * i) + 1)
+    {
+        for (int j = 0; j < 10; j++)
+        {
+            board[i][j] = 1;
+        }
+    }
+}
+
+void initFullBoardTest()
+{
+    for (int i = 0; i < 20; i++)
+    {
+        for (int j = 0; j < 10; j++)
+        {
+            board[i][j] = 1;
+        }
+    }
+}
+
+void initAirLockArray()
+{
+    spawn();
+}
+
+void initPlacmentLockArray()
+{
+    // place a blocking block
+    board[19][4] = 1;
+    // choose i piece
+    blockType = tetrisShapes[1];
+    // flat
+    blockRotation = 0;
+    // place i piece just above blocking block
+    blockX = 3;
+    blockY = 18;
+}
+
+void testLock()
+{
+    clearCounters();
+    lock();
+    printCounters();
+}
+
+void testDrawBoard()
+{
+    clearCounters();
+    drawPlacedArray(0);
+    printCounters();
 }
 
 // graphics
