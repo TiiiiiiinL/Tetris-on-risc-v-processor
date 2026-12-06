@@ -31,8 +31,6 @@ int buttonPressed = 0;
 int startGame = 0;
 int reset = 0;
 
-// setup drawing variables
-
 // how far between the two frames in tiles (30 * 8 = 240px)
 int tileFrameOffset = 30;
 
@@ -54,28 +52,21 @@ int lastSprite1[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}}
 /* Below is the function that will be called when an interrupt is triggered. */
 void handle_interrupt(unsigned cause)
 {
-    // acknowledge sä att vi hantera
-    // om 16 så gör vi det
-    if (cause == 16)
-    { // jonas
-        // timer
+    if (cause == 16)// timer
+    { 
         *status = 0;
         timerColor = (timerColor + 1) % 3;
 
-        // anropa en funktion som gör att blockY + 1
         if (startGame != 0)
         {
-
-            timeToMove();
-
+            timeToMove();   // anropa en funktion som gör att blockY + 1
             frameNeedsToChange = 1;
         }
     }
 
-    if (cause == 17) // behöver rising edge
+    if (cause == 17) // switches
     {
         int state = 0b1111111111 & *switchEdgecapture;
-        // state blir alla switches oavsett just nu
         print("switch");
         if (state & 0b1)
         {
@@ -191,10 +182,6 @@ void startup()
     print("started");
 }
 
-// TODO
-// fix y offset for frame 1 and 2
-// add row clear animation
-
 int main()
 {
     print("main\n");
@@ -222,7 +209,6 @@ int main()
     testDrawBoard();
     clearPlacedArray(0);
 
-    // star spel, fisheryates, spawn, (actions som triggrar annat i rule ),  lock, clearLine, gameOverCheck, spawn, repeat
     init();
     print("init klar\n");
 
@@ -269,10 +255,6 @@ int main()
                         lastSprite0[i][j] = sprite[i][j];
                     }
                 }
-                /*
-                currentSpriteX = currentSpriteX + 1;
-                currentSpriteLastX = currentSpriteLastX + 1;
-                */
                 // rita nya sprite
                 drawSprite(currentSpriteX, currentSpriteY, sprite, timerColor);
                 clearQueue(0);
@@ -302,10 +284,6 @@ int main()
                         lastSprite1[i][j] = sprite[i][j];
                     }
                 }
-                /*
-                currentSpriteX = currentSpriteX + 1;
-                currentSpriteLastX = currentSpriteLastX + 1;
-                */
                 drawSprite(currentSpriteX, currentSpriteY + tileFrameOffset, sprite, timerColor);
                 clearQueue(1);
                 drawQueue(nextSprite, 1);
@@ -341,9 +319,6 @@ int main()
                 reset = 1;
 
                 startup();
-
-                // confusing naming but above is drawings
-                //  below is the logic array
             }
         }
     }

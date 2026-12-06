@@ -3,24 +3,10 @@
 #include "vga.h"
 #include "rule.h"
 #include "hardwareCounter.h"
-/*
-TODO:
-Blocks //
-Rotation
-CanPlace //kolla om den inuti board / på botten / träffa nåt
-Lock
-CheckFuLLRows
-ClearLines
-ShuffleBag
-...
-
-*/
 
 extern volatile int *snapl;
 
 int board[20][10];
-// startpunkt för piece centrum börjar i (0,5)
-//(y,x)
 int blockType;
 int blockRotation;
 int blockX;
@@ -67,12 +53,10 @@ int forms[7][4][4][2] = { // blockType, blockrotation(moturs), blocktile, block 
                           {{0, 1}, {1, 1}, {2, 1}, {1, 2}},
                           {{1, 0}, {0, 1}, {1, 1}, {1, 2}}}};
 
-int tetrisShapes[7] = {0, 1, 2, 3, 4, 5, 6}; // se nedan för nummer motsvarar
+int tetrisShapes[7] = {0, 1, 2, 3, 4, 5, 6}; // se ovan för nummer motsvarar
 
-void fisherYates()
+void fisherYates() //randomiza tetris hsape listan som används för att spawna
 {
-    // bestämmer vilken ordning block landa
-    // landa alla en gång och sen igen när vi är klar
     for (int i = 6; i > 0; i--)
     {
         int min = 0;
@@ -87,10 +71,8 @@ void fisherYates()
     }
 }
 
-void spawn()
+void spawn()// anropas efter vi starta spelet och efter den tidigare block har landats
 {
-    // anropas efter vi starta spelet och efter den tidigare block har landats
-    // kolla vilken form, beroende på form kolla i forms och ta den med rotation 0
     blockType = tetrisShapes[tetrisOrder];
     blockRotation = 0;
     blockX = 4;
@@ -101,14 +83,10 @@ void spawn()
         fisherYates();
         tetrisOrder = 0;
     }
-    // på nåt sätt vill vi koppla det här med forms[][][][]
-    // ksk ba liksom basera på block X och Y och sedan plasera alla andra beroende på det
-    // om den lika med 0, något lika med forms[0][0][k][] och för k går genom alla 4 och plussa på (0,4)på x och y lägga de???
 }
 
-int canPlace(int type, int rot, int px, int py)
+int canPlace(int type, int rot, int px, int py) // ta in vilka värde för att kolla canPlace innan vi kör in riktiga värde
 {
-    // ta in vilka värde för att kolla canPlace innan vi kör in riktiga värde
     int check = 1;
 
     for (int i = 0; i < 4; i++)
@@ -125,10 +103,8 @@ int canPlace(int type, int rot, int px, int py)
     return check;
 }
 
-void lock()
+void lock()    // en block ska lock om block inte kan flyttas ner mer
 {
-    // det här ska kopplas med canPlace på nåt sätt
-    // en block ska lock om block inte kan flyttas ner mer
     int bottomLineNr = 0;
 
     if (canPlace(blockType, blockRotation, blockX, blockY + 1) == 0)
@@ -142,7 +118,7 @@ void lock()
 
             if (y == 19 || board[y + 1][x] != 0)
             {                // den kan inte placeras i luften
-                canLand = 1; // rework eller att den landa på golvet
+                canLand = 1; 
             }
             if (bottomLineNr < y)
             {
@@ -156,8 +132,8 @@ void lock()
             int x = forms[blockType][blockRotation][i][0] + blockX;
 
             if (canLand == 1)
-            {                    // den kan inte placeras i luften
-                board[y][x] = 1; // behöver vi olika siffror? fråga jonas
+            {                  
+                board[y][x] = 1; //  kan byta till olyka siffror om vi vill ha olika för olika block
             }
         }
         clearLine(bottomLineNr - 3);
@@ -193,10 +169,8 @@ void moveRight()
     }
 }
 
-void rotationEgdeCheck(int rot)
-{ // undersök om det behövvs vid botten och vänster
-    // kolla om vi e på höger sidan eller vänster
-    // kolla om vi har ngt block som e utanför gränsen
+void rotationEgdeCheck(int rot)    // kolla om vi har ngt block som e utanför gränsen
+{
     for (int i = 0; i < 4; i++)
     {
         int x = forms[blockType][rot][i][0] + blockX;
@@ -227,18 +201,14 @@ void rotation()
     }
     rotationEgdeCheck(rot);
 
-    // här placeras rotation check för att vi ska kolla om vi ska ändra X och Y
     if (canPlace(blockType, rot, blockX, blockY) == 1)
     {
         blockRotation = rot;
     }
 }
 
-void hardDrop()
+void hardDrop()    // om y+1 canPlace så flytta ner en steg tills den inte canPlace och placera på den förra
 {
-    // för alla 4 blockpart
-    // om y+1 canPlace så flytta ner en steg tills den inte canPlace och placera på den förra
-    // hmmmmmmmmmm
     if (canPlace(blockType, blockRotation, blockX, blockY + 1) == 1)
     {
         blockY++;
@@ -250,14 +220,8 @@ void hardDrop()
     }
 }
 
-void clearLine(int y)
-{ // inputta lägsta randen som ha landat typ
-    // vi bechöver bara checka största Y värde blockY uppåt till mindre.
-    // om en rad full ( inte finns board[a][b] =0)
-    // då... flytta hela board[y-1][] till y.
-    // gör så med alla rader och sätt rad[0][x] till alla nollor
-
-    // kallas varje gång efter placerat en ruta
+void clearLine(int y)// inputta randen som ha landat för att kolla om den behöver clearas
+{ 
     if (y < 0 || y > 19)
     {
         return;
@@ -287,7 +251,7 @@ void clearLine(int y)
         {
             for (int j = 0; j < 10; j++)
             {
-                board[i][j] = board[i - 1][j]; // en for loop
+                board[i][j] = board[i - 1][j];
             }
         }
         for (int k = 0; k < 10; k++)
@@ -330,14 +294,10 @@ void timeToMove()
     else
     {
         lock();
-    } // kolla om den behöver låsas
+    } 
 }
 
 int gameOverCheck()
 { // en restart funktion
     return gameCheck;
 }
-
-// combo?
-
-//
