@@ -1,3 +1,5 @@
+// mostly made by jonas with parts being done by zixuan
+
 extern void print_dec(unsigned int x);
 
 #include <stdint.h>
@@ -8,6 +10,8 @@ extern void print_dec(unsigned int x);
 
 // #include "altera_up_avalon_character_buffer.h"
 //  Documentation talks about this on page 17 but i need the header file somehow?
+
+// Jonas
 
 extern int point;
 extern int highScore;
@@ -30,10 +34,12 @@ const int colorDarkGrey = 36;
 volatile char *VGA = (volatile char *)0x08000000;
 volatile int *VGACTRl = (volatile int *)0x04000100;
 
+// zixuan
 int sprite[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
 int nextSprite[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
 
 // change name?
+// jonas
 unsigned int y_ofs = 0;
 
 // need a color maker
@@ -42,6 +48,7 @@ unsigned int y_ofs = 0;
 // According to wikipedia a popular 8 bit way is 3 red 3 green 2 blue
 // and is used for VGA built-in output of the Digilent Inc. NEXYS 2, NEXYS 3 and BASYS2 FPGA boards
 
+// jonas
 uint8_t colorMapper(int r, int g, int b)
 {
     uint8_t color = 0b00000000;
@@ -54,7 +61,7 @@ uint8_t colorMapper(int r, int g, int b)
     }
     return 0;
 }
-
+// jonas
 void putPixel(int x, int y, uint8_t color)
 {
     // Check that x and y are not too big
@@ -63,17 +70,12 @@ void putPixel(int x, int y, uint8_t color)
         VGA[y * screenWidth + x] = color;
     }
 }
-
+// jonas
 int getPixel(int x, int y)
 {
     return VGA[y * screenWidth + x];
 }
-
-void scroll()
-{
-    return;
-}
-
+// jonas
 void clearBuffer()
 {
     for (int i = 0; i < screenWidth; i++)
@@ -84,7 +86,7 @@ void clearBuffer()
         }
     }
 }
-
+// jonas
 void drawRect(int x0, int y0, int width, int heigth, uint8_t color)
 {
     for (int i = x0; i < x0 + width; i++)
@@ -95,7 +97,7 @@ void drawRect(int x0, int y0, int width, int heigth, uint8_t color)
         }
     }
 }
-
+// jonas
 void drawBorder(int yOffset)
 {
     // horizontal
@@ -106,7 +108,7 @@ void drawBorder(int yOffset)
     drawRect(horizontalPadding - borderThickness, verticalPadding - borderThickness + yOffset, borderThickness, borderHeigth + 4, 255);
     drawRect(horizontalPadding + borderLength, verticalPadding - borderThickness + yOffset, borderThickness, borderHeigth + 4, 255);
 }
-
+// jonas
 void drawTileOnGame(int horizontalTile, int verticalTile, int tileColor)
 {
     int x = (horizontalTile * tileSize) + horizontalPadding;
@@ -166,7 +168,7 @@ void drawTileOnGame(int horizontalTile, int verticalTile, int tileColor)
         break;
     }
 }
-
+// jonas
 void clearTileOnGame(int horizontalTile, int verticalTile)
 {
     int x = (horizontalTile * tileSize) + horizontalPadding;
@@ -175,6 +177,7 @@ void clearTileOnGame(int horizontalTile, int verticalTile)
 }
 
 // fix color
+// jonas
 void drawPlacedArray(int yOffset)
 {
     for (int i = 0; i < 20; i++)
@@ -188,7 +191,7 @@ void drawPlacedArray(int yOffset)
         }
     }
 }
-
+// jonas
 void clearPlacedArray(int yOffset)
 {
     for (int i = 0; i < 20; i++)
@@ -199,7 +202,7 @@ void clearPlacedArray(int yOffset)
         }
     }
 }
-
+// jonas
 void drawSprite(int x0, int y0, int sprite[4][4], uint8_t color)
 {
 
@@ -214,7 +217,7 @@ void drawSprite(int x0, int y0, int sprite[4][4], uint8_t color)
         }
     }
 }
-
+// jonas
 void drawScoreText(int x0, int y0, int sprite[24][8], int yOffset)
 {
     for (int i = 0; i < 24; i++)
@@ -229,7 +232,8 @@ void drawScoreText(int x0, int y0, int sprite[24][8], int yOffset)
     }
 }
 
-// this should be refactored but i need to finish for now
+// jonas
+//  this should be refactored but i need to finish for now
 void drawScoreValue(int singlePoint, int xOffset, int yOffset)
 {
     // clear first
@@ -379,6 +383,7 @@ void drawScoreValue(int singlePoint, int xOffset, int yOffset)
     }
 }
 
+// jonas
 void drawHiScore(int x0, int y0, int sprite[33][8], int yOffset)
 {
     for (int i = 0; i < 33; i++)
@@ -403,11 +408,7 @@ void drawHiScore(int x0, int y0, int sprite[33][8], int yOffset)
     drawScoreValue(onesPlace, 3, 250);
 }
 
-void drawPressBtn()
-{
-    
-}
-
+// jonas
 void clearSprite(int x0, int y0, int sprite[4][4])
 {
     for (int i = 0; i < 4; i++)
@@ -421,7 +422,7 @@ void clearSprite(int x0, int y0, int sprite[4][4])
         }
     }
 }
-
+// jonas
 void drawQueue(int sprite[4][4], int yOffset)
 {
     drawRect(horizontalPadding + borderLength + 10, screenHeigth / 2 - 20 + (yOffset * 240), 44, 2, colorWhite);
@@ -435,17 +436,14 @@ void drawQueue(int sprite[4][4], int yOffset)
     drawSprite(12, 8 + (yOffset * 30), sprite, 0xe9);
 }
 
+// jonas
 void clearQueue(int yOffset)
 {
     drawRect(horizontalPadding + borderLength + 12, (screenHeigth / 2) - 18 + (yOffset * 240), 40, 40, 0);
 }
 
-void drawHold()
-{
-    return;
-}
-
-// wrtie to the backbuffer control to swap the fram being shown.
+// jonas, with help from the lecture and vga guide on canvas
+//  wrtie to the backbuffer control to swap the fram being shown.
 void renderFrame()
 {
     *(VGACTRl + 1) = (unsigned int)(VGA + (y_ofs * 240) * 320);
@@ -460,6 +458,7 @@ void renderFrame()
     }
 }
 
+// zixuan
 void coordsToSprite()
 {
     for (int i = 0; i < 4; i++)
@@ -477,6 +476,7 @@ void coordsToSprite()
     }
 }
 
+// zixuan
 void coordsToNextSprite()
 {
     for (int i = 0; i < 4; i++)
@@ -495,6 +495,7 @@ void coordsToNextSprite()
     }
 }
 
+// zixuan
 int jonasX = 20;
 int jonasY = 80;
 void picJonas()
@@ -503,6 +504,7 @@ void picJonas()
     drawRect(jonasX + 8, jonasY, 10, 10, 2);
 }
 
+// jonas
 void drawRow(int y)
 {
     for (int i = 0; i < 10; i++)
@@ -516,6 +518,7 @@ void drawRow(int y)
     }
 }
 
+// jonas
 void animatedLoss()
 {
     clearQueue(0);

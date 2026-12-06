@@ -1,3 +1,6 @@
+// Made by jonas,
+// score was made by asking chatGPT to convert a score pixel art made by jonas
+// the rest were writeen by hand becuase chatGPT was stupid...
 int score[24][8] = {
     {0, 1, 1, 0, 0, 1, 1, 0},
     {1, 0, 0, 1, 0, 0, 0, 1},

@@ -19,6 +19,8 @@ print_dec(foo_time);
 print(“\n”);
 */
 
+// This file was made by jonas since i had the board and compiling
+
 void clearCounters()
 {
     asm volatile("csrw mcycle, x0");
