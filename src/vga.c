@@ -1,11 +1,3 @@
-/*
-putPixel() / getPixel(): routines used to write a pixel to the VGA or retrieve a pixel from the VGA buffer.
-scroll(): a routine that changes from which line in the buffer the VGA starts drawing
-(check lecture 6 for more details)
-clearScreen(): a routine that sets the screen to black (=0)
-drawSprite(): a routine that draws a sprite to the screen at some location
-(what is a sprite? Check hereLinks to an external site.)
-*/
 extern void print_dec(unsigned int x);
 
 #include <stdint.h>
@@ -15,7 +7,7 @@ extern void print_dec(unsigned int x);
 #include "vga.h"
 
 // #include "altera_up_avalon_character_buffer.h"
-//  Documentation talks about this on page 17 but i need the header file somehow
+//  Documentation talks about this on page 17 but i need the header file somehow?
 
 extern int point;
 extern int highScore;
@@ -31,8 +23,6 @@ const int borderHeigth = tileSize * 20;
 const int borderThickness = 2;
 const int horizontalPadding = (screenWidth - borderLength) / 2;
 const int verticalPadding = (screenHeigth - borderHeigth) / 2;
-
-// add variables for background, border, tiles etc. colors
 
 const int colorWhite = 255;
 const int colorDarkGrey = 36;
@@ -74,7 +64,6 @@ void putPixel(int x, int y, uint8_t color)
     }
 }
 
-// kolla return typ
 int getPixel(int x, int y)
 {
     return VGA[y * screenWidth + x];
@@ -228,7 +217,6 @@ void drawSprite(int x0, int y0, int sprite[4][4], uint8_t color)
 
 void drawScoreText(int x0, int y0, int sprite[24][8], int yOffset)
 {
-    // this does not check edgecollision yet
     for (int i = 0; i < 24; i++)
     {
         for (int j = 0; j < 8; j++)
@@ -393,7 +381,6 @@ void drawScoreValue(int singlePoint, int xOffset, int yOffset)
 
 void drawHiScore(int x0, int y0, int sprite[33][8], int yOffset)
 {
-    // this does not check edgecollision yet
     for (int i = 0; i < 33; i++)
     {
         for (int j = 0; j < 8; j++)
@@ -423,7 +410,6 @@ void drawPressBtn()
 
 void clearSprite(int x0, int y0, int sprite[4][4])
 {
-    // this does not check edgecollision yet
     for (int i = 0; i < 4; i++)
     {
         for (int j = 0; j < 4; j++)
@@ -436,7 +422,6 @@ void clearSprite(int x0, int y0, int sprite[4][4])
     }
 }
 
-// take in the current bag and show index to show?
 void drawQueue(int sprite[4][4], int yOffset)
 {
     drawRect(horizontalPadding + borderLength + 10, screenHeigth / 2 - 20 + (yOffset * 240), 44, 2, colorWhite);
@@ -446,6 +431,7 @@ void drawQueue(int sprite[4][4], int yOffset)
     drawRect(horizontalPadding + borderLength + 52, screenHeigth / 2 - 20 + (yOffset * 240), 2, 44, colorWhite);
 
     // split funciton
+    // split function??
     drawSprite(12, 8 + (yOffset * 30), sprite, 0xe9);
 }
 
