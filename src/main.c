@@ -50,7 +50,6 @@ int currentFrame = 0;
 int lastSprite0[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
 int lastSprite1[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
 
-// cause 16 and 18 from lab 3
 // zixuan
 /* Below is the function that will be called when an interrupt is triggered. */
 void handle_interrupt(unsigned cause)
@@ -129,28 +128,6 @@ void handle_interrupt(unsigned cause)
         }
         print("button");
         hardDrop();
-        /*
-        point = point + point + 3;
-        int onesPlace = point % 10;
-        int tensPlace = (point / 10) % 10;
-        int hundredsPlace = (point / 100) % 10;
-        if (point > 99)
-        {
-            drawScoreValue(hundredsPlace, 0);
-            drawScoreValue(tensPlace, 1);
-            drawScoreValue(onesPlace, 2);
-        }
-        else if (point > 9)
-        {
-
-            drawScoreValue(tensPlace, 0);
-            drawScoreValue(onesPlace, 1);
-        }
-        else
-        {
-            drawScoreValue(onesPlace, 0);
-        }
-        */
         frameNeedsToChange = 1;
         // button
     }
@@ -204,15 +181,11 @@ void startup()
     // draw queue on first frame with sprite in it
     drawQueue(sprite, 0);
     drawScoreValue(0, 0, 0);
+    drawScoreValue(0, 1, 0);
+    drawScoreValue(0, 2, 0);
     drawScoreValue(0, 0, 240);
-    if (reset == 1)
-    {
-        drawScoreValue(0, 1, 0);
-        drawScoreValue(0, 2, 0);
-        drawScoreValue(0, 1, 240);
-        drawScoreValue(0, 2, 240);
-        reset = 0;
-    }
+    drawScoreValue(0, 1, 240);
+    drawScoreValue(0, 2, 240);
 
     frameNeedsToChange = 1;
     print("started");
@@ -346,8 +319,10 @@ int main()
             {
                 *interruptmask = 0b0;
                 *switchInterruptmask = 0b000;
-                startGame = 0;
                 animatedLoss();
+                drawHiScore(1, 11, hiscore, 0);
+                drawHiScore(1, 11, hiscore, 1);
+                startGame = 0;
 
                 clearBoardArray();
                 clearPlacedArray(0);
@@ -355,7 +330,6 @@ int main()
 
                 gameCheck = 1;
                 buttonPressed = 0;
-                point = 0;
                 currentFrame = 0;
                 y_ofs = 0;
                 tetrisOrder = 0;

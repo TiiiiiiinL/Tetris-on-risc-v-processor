@@ -17,6 +17,9 @@ extern void print_dec(unsigned int x);
 // #include "altera_up_avalon_character_buffer.h"
 //  Documentation talks about this on page 17 but i need the header file somehow
 
+extern int point;
+extern int highScore;
+
 const int screenWidth = 320;
 const int screenHeigth = 240;
 const int bufferHeigth = 480;
@@ -388,6 +391,36 @@ void drawScoreValue(int singlePoint, int xOffset, int yOffset)
     }
 }
 
+void drawHiScore(int x0, int y0, int sprite[33][8], int yOffset)
+{
+    // this does not check edgecollision yet
+    for (int i = 0; i < 33; i++)
+    {
+        for (int j = 0; j < 8; j++)
+        {
+            if (sprite[i][j] > 0)
+            {
+                putPixel(i + x0, j + y0 + (240 * yOffset), 255);
+            }
+        }
+    }
+
+    int onesPlace = highScore % 10;
+    int tensPlace = (highScore / 10) % 10;
+    int hundredsPlace = (highScore / 100) % 10;
+    drawScoreValue(hundredsPlace, 1, 10);
+    drawScoreValue(tensPlace, 2, 10);
+    drawScoreValue(onesPlace, 3, 10);
+    drawScoreValue(hundredsPlace, 1, 250);
+    drawScoreValue(tensPlace, 2, 250);
+    drawScoreValue(onesPlace, 3, 250);
+}
+
+void drawPressBtn()
+{
+    
+}
+
 void clearSprite(int x0, int y0, int sprite[4][4])
 {
     // this does not check edgecollision yet
@@ -519,12 +552,9 @@ void animatedLoss()
     int onesPlace = point % 10;
     int tensPlace = (point / 10) % 10;
     int hundredsPlace = (point / 100) % 10;
-    drawScoreValue(hundredsPlace, 0, 0);
-    drawScoreValue(tensPlace, 1, 0);
-    drawScoreValue(onesPlace, 2, 0);
-    drawScoreValue(hundredsPlace, 0, 240);
-    drawScoreValue(tensPlace, 1, 240);
-    drawScoreValue(onesPlace, 2, 240);
+    drawScoreValue(hundredsPlace, 27, 115);
+    drawScoreValue(tensPlace, 28, 115);
+    drawScoreValue(onesPlace, 29, 115);
 
     for (int i = 0; i < 10; i++)
     {

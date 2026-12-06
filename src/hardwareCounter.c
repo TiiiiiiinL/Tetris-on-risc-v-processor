@@ -44,15 +44,15 @@ void printCounters()
     unsigned int time8;
     unsigned int time9;
 
-    asm("csrr %0, mcycle" : "=r"(time1));
-    asm("csrr %0, minstret" : "=r"(time2));
-    asm("csrr %0, mhpmcounter3" : "=r"(time3));
-    asm("csrr %0, mhpmcounter4" : "=r"(time4));
-    asm("csrr %0, mhpmcounter5" : "=r"(time5));
-    asm("csrr %0, mhpmcounter6" : "=r"(time6));
-    asm("csrr %0, mhpmcounter7" : "=r"(time7));
-    asm("csrr %0, mhpmcounter8" : "=r"(time8));
-    asm("csrr %0, mhpmcounter9" : "=r"(time9));
+    asm volatile("csrr %0, mcycle" : "=r"(time1));
+    asm volatile("csrr %0, minstret" : "=r"(time2));
+    asm volatile("csrr %0, mhpmcounter3" : "=r"(time3));
+    asm volatile("csrr %0, mhpmcounter4" : "=r"(time4));
+    asm volatile("csrr %0, mhpmcounter5" : "=r"(time5));
+    asm volatile("csrr %0, mhpmcounter6" : "=r"(time6));
+    asm volatile("csrr %0, mhpmcounter7" : "=r"(time7));
+    asm volatile("csrr %0, mhpmcounter8" : "=r"(time8));
+    asm volatile("csrr %0, mhpmcounter9" : "=r"(time9));
 
     print_dec(time1);
     print("|||");

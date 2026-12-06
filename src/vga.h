@@ -4,7 +4,7 @@
 
 extern int sprite[4][4];
 extern int nextSprite[4][4];
-extern int y_ofs;
+extern unsigned int y_ofs;
 
 uint8_t colorMapper(int r, int g, int b);
 void putPixel(int x, int y, uint8_t color);
@@ -19,6 +19,7 @@ void clearPlacedArray(int yOffset);
 void drawQueue(int sprite[4][4], int yOffset);
 void drawScoreText(int x0, int y0, int sprite[24][8], int yOffset);
 void drawScoreValue(int singlePoint, int xOfsset, int yOffset);
+void drawHiScore(int x0, int y0, int sprite[33][8], int yOffset);
 void clearQueue(int yOffset);
 void drawSprite(int x0, int y0, int sprite[4][4], uint8_t color);
 void clearSprite(int x0, int y0, int sprite[4][4]);

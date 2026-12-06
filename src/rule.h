@@ -8,6 +8,7 @@ extern int blockX;
 extern int blockY;
 extern int tetrisOrder;
 extern int point;
+extern int highScore;
 extern int forms[7][4][4][2];
 extern int tetrisShapes[7];
 extern int gameCheck;

@@ -27,6 +27,7 @@ int blockX;
 int blockY;
 int tetrisOrder = 0;
 int point = 0;
+int highScore = 0;
 int gameCheck = 1;
 
 int forms[7][4][4][2] = { // blockType, blockrotation(moturs), blocktile, block coordinate
@@ -168,6 +169,10 @@ void lock()
         if (canPlace(blockType, blockRotation, blockX + 1, blockY) == 0)
         {
             gameCheck = 0;
+            if (point > highScore)
+            {
+                highScore = point;
+            }
         }
     }
 }
@@ -289,7 +294,7 @@ void clearLine(int y)
         {
             board[0][k] = 0;
         }
-        point = point + (5 * point);
+        point = point + 5;
 
         int onesPlace = point % 10;
         int tensPlace = (point / 10) % 10;
