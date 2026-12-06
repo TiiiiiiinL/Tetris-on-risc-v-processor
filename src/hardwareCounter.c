@@ -127,18 +127,3 @@ void testDrawBoard()
     drawPlacedArray(0);
     printCounters();
 }
-
-// graphics
-
-// timing
-//  such as delay
-//  timeout?
-//  maybe we need to have increasing speed aswell
-
-// input
-//  should we time buttons? since we have a delay on all of them...
-
-// game
-// timing lock
-// timing spawn, move rotate
-// clear line
