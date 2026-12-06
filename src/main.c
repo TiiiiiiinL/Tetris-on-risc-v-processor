@@ -52,14 +52,14 @@ int lastSprite1[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}}
 /* Below is the function that will be called when an interrupt is triggered. */
 void handle_interrupt(unsigned cause)
 {
-    if (cause == 16)// timer
-    { 
+    if (cause == 16) // timer
+    {
         *status = 0;
         timerColor = (timerColor + 1) % 3;
 
         if (startGame != 0)
         {
-            timeToMove();   // anropa en funktion som gör att blockY + 1
+            timeToMove(); // anropa en funktion som gör att blockY + 1
             frameNeedsToChange = 1;
         }
     }
@@ -126,7 +126,6 @@ void handle_interrupt(unsigned cause)
 
 void init() // behöver resättas ig maybe
 {
-    // period 30 miljoner tror jag det var i lab 3, 1 sek
     *control = 0;
 
     *periodl = 0b1100011010111111;
