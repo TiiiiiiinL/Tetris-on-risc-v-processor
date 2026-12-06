@@ -6,6 +6,8 @@ extern void enable_interrupt();
 #include "scoreSprites.h"
 
 // zixuan n jonas
+// basically 50/50. Both changed things at the same place alternating
+// hard to say who made it mostly
 volatile int *status = (volatile int *)0x04000020; // timeout
 volatile int *control = (volatile int *)0x04000024;
 volatile int *periodl = (volatile int *)0x04000028;
@@ -52,6 +54,7 @@ int lastSprite1[4][4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}}
 /* Below is the function that will be called when an interrupt is triggered. */
 void handle_interrupt(unsigned cause)
 {
+    //zixuan
     if (cause == 16) // timer
     {
         *status = 0;
@@ -64,6 +67,7 @@ void handle_interrupt(unsigned cause)
         }
     }
 
+    //zixuan
     if (cause == 17) // switches
     {
         int state = 0b1111111111 & *switchEdgecapture;
@@ -98,6 +102,7 @@ void handle_interrupt(unsigned cause)
         // reset bit
     }
 
+    //jonas
     if (cause == 18) // hard drop, se till att den bara ska va rising egde
     {
         *edgecapture = *edgecapture & 0b1;
@@ -117,6 +122,7 @@ void handle_interrupt(unsigned cause)
         {
             buttonPressed = 1;
         }
+        //zixuan
         print("button");
         hardDrop();
         frameNeedsToChange = 1;
@@ -124,6 +130,7 @@ void handle_interrupt(unsigned cause)
     }
 }
 
+//jonas
 void init() // behöver resättas ig maybe
 {
     *control = 0;
@@ -131,6 +138,7 @@ void init() // behöver resättas ig maybe
     *periodl = 0b1100011010111111;
     *periodh = 0b11111111;
 
+    //zixuan
     *status = 0;
     *edgecapture = 0xFFFFFFFF;
     *switchEdgecapture = 0xFFFFFFFF;
@@ -142,9 +150,10 @@ void init() // behöver resättas ig maybe
     enable_interrupt();
 }
 
+//jonas
 void startup()
 {
-
+    //jonas
     while (startGame == 0)
     {
         for (volatile int i = 0; i < 10; i++)
@@ -155,6 +164,8 @@ void startup()
     clearPlacedArray(0);
     clearPlacedArray(1);
     clearBoardArray();
+
+    //zixuan
     // randomize bag
     fisherYates();
     // put a block into sprite arrays
@@ -170,6 +181,8 @@ void startup()
     coordsToNextSprite();
     // draw queue on first frame with sprite in it
     drawQueue(sprite, 0);
+
+    //jonas
     drawScoreValue(0, 0, 0);
     drawScoreValue(0, 1, 0);
     drawScoreValue(0, 2, 0);
@@ -177,12 +190,14 @@ void startup()
     drawScoreValue(0, 1, 240);
     drawScoreValue(0, 2, 240);
 
+    //zixuan
     frameNeedsToChange = 1;
     print("started");
 }
 
 int main()
 {
+    // testing parts Jonas
     print("main\n");
 
     print("lock air Test\n");
@@ -225,6 +240,8 @@ int main()
     // waits for startbutton
     startup();
 
+
+    //while loop mostly by zixuan after discussion of order
     int whileLoop = 1;
     // hela tiden
     while (whileLoop)
@@ -292,6 +309,7 @@ int main()
                 currentFrame--;
             }
 
+            //jonas
             if (gameOverCheck() == 0)
             {
                 *interruptmask = 0b0;
