@@ -4,6 +4,7 @@
 
 extern int sprite[4][4];
 extern int nextSprite[4][4];
+extern int y_ofs;
 
 uint8_t colorMapper(int r, int g, int b);
 void putPixel(int x, int y, uint8_t color);

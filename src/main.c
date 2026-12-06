@@ -354,12 +354,15 @@ int main()
                 clearPlacedArray(1);
 
                 gameCheck = 1;
+                buttonPressed = 0;
                 point = 0;
                 currentFrame = 0;
+                y_ofs = 0;
                 tetrisOrder = 0;
                 *interruptmask = 0b1;
                 *edgecapture = 0b1;
                 *switchInterruptmask = 0b111;
+                *switchEdgecapture = 0b111;
                 point = 0;
                 reset = 1;
 
