@@ -6,6 +6,7 @@
 
 extern volatile int *snapl;
 
+//by zixuan
 int board[20][10];
 int blockType;
 int blockRotation;
@@ -263,12 +264,12 @@ void clearLine(int y)// inputta randen som ha landat för att kolla om den behö
         int onesPlace = point % 10;
         int tensPlace = (point / 10) % 10;
         int hundredsPlace = (point / 100) % 10;
-        drawScoreValue(hundredsPlace, 0, 0);
+        drawScoreValue(hundredsPlace, 0, 0);   //jonas
         drawScoreValue(tensPlace, 1, 0);
         drawScoreValue(onesPlace, 2, 0);
         drawScoreValue(hundredsPlace, 0, 240);
         drawScoreValue(tensPlace, 1, 240);
-        drawScoreValue(onesPlace, 2, 240);
+        drawScoreValue(onesPlace, 2, 240);     //jonas end
 
         clearLine(y);
     }
